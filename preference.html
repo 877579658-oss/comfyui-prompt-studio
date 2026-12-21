@@ -1,155 +1,242 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>偏好填写表</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-:root{--bg:#f7f1e8;--card:#fffaf3;--ink:#2b1a1e;--mut:#8a6f72;--wine:#6e1423;--wine2:#9b2235;--gold:#c19a3d;--line:#e8d9c8}
-@media(prefers-color-scheme:dark){:root{--bg:#171114;--card:#241a1e;--ink:#f3e7dd;--mut:#b99a9d;--line:#3d2b30}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 110px}
-h1{font-family:"Songti SC","SimSun",serif;letter-spacing:.35em;text-align:center;color:var(--wine);margin:26px 0 4px;font-size:28px}
-@media(prefers-color-scheme:dark){h1{color:#e8b4b8}}
-.sub{text-align:center;color:var(--mut);font-size:13px;letter-spacing:.2em;margin-bottom:22px}
-.page{display:none}.page.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(110,20,35,.07)}
-label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:16px}
-textarea{min-height:74px;resize:vertical}
-.gender{display:flex;gap:12px}.gender button{flex:1;padding:16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
-.gender button.sel{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;border-color:transparent}
-.note{font-size:13px;color:var(--mut);margin-top:18px;line-height:1.6}
-.big{width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;font-size:17px;letter-spacing:.25em;cursor:pointer;margin-top:20px;box-shadow:0 10px 24px rgba(110,20,35,.25)}
-.ghost{width:100%;padding:13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mut);cursor:pointer;margin-top:10px}
-.bar{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:12px 2px;z-index:5}
-.track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine2));border-radius:99px;transition:width .3s}
-.prog{font-size:13px;color:var(--mut);margin-top:6px;text-align:right}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.nm{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.q{border:1px solid var(--line);background:transparent;color:var(--gold);width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none}
-.desc{color:var(--mut);font-size:14px;margin-top:6px}
-.lvls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.lv{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
-.lv.sel{color:#fff;border-color:transparent}
-.lv[data-code="SSS"].sel{background:#7f1d1d}.lv[data-code="SS"].sel{background:#b91c1c}.lv[data-code="S"].sel{background:#b45309}
-.lv[data-code="T"].sel{background:#15803d}.lv[data-code="Q"].sel{background:#ea580c}.lv[data-code="N"].sel{background:#57534e}.lv[data-code="W"].sel{background:#a8a29e}
-.row{display:flex;align-items:center;gap:10px;margin:10px 0}.row .lab{width:64px;flex:none}.row .track{flex:1}.row .pct{width:48px;text-align:right;color:var(--mut)}
-.verdict{font-family:"Songti SC","SimSun",serif;font-size:21px;line-height:1.7;text-align:center;color:var(--wine);padding:10px}
-@media(prefers-color-scheme:dark){.verdict{color:#e8b4b8}}
-h2{font-family:"Songti SC","SimSun",serif;letter-spacing:.2em;color:var(--wine)}@media(prefers-color-scheme:dark){h2{color:#e8b4b8}}
-.list{white-space:pre-wrap;word-break:break-word;font-size:15px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#121216;color:#F5F5F7;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 110px;min-height:100vh}
+h1{font-size:26px;letter-spacing:2px;margin:10px 0 4px;font-weight:600}
+.sub{color:#9A9AA6;font-size:13px;margin-bottom:16px}
+.card{background:#1C1C22;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 16px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{font-size:16px;margin:0 0 14px}
+label{display:block;font-size:13px;color:#9A9AA6;margin:14px 0 8px}
+input[type=text],textarea{width:100%;background:#121216;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#F5F5F7;padding:12px;font-size:15px;outline:none;resize:none;font-family:inherit}
+input:focus,textarea:focus{border-color:#D94E67}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:1px solid rgba(255,255,255,.14);background:#121216;color:#F5F5F7;border-radius:999px;padding:11px 8px;font-size:15px;cursor:pointer;text-align:center;transition:.15s;font-family:inherit}
+.btn.on{background:#D94E67;border-color:#D94E67;color:#fff;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags .btn{padding:10px 14px;font-size:14px}
+.tags .btn.unsure{width:100%;border-color:#D94E67;color:#D94E67;font-weight:600}
+.tags .btn.unsure.on{background:#D94E67;color:#fff}
+.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rolegrid .btn{border-radius:14px;padding:16px 6px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;background:rgba(18,18,22,.92);backdrop-filter:blur(10px);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bottombar .inner{max-width:480px;margin:0 auto}
+.mainbtn{width:100%;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;background:#D94E67;color:#fff;cursor:pointer;font-family:inherit}
+.mainbtn:disabled{background:#3a3a42;color:#9A9AA6;cursor:not-allowed}
+.page{display:none}.page.show{display:block}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{border:1px solid rgba(255,255,255,.14);background:#1C1C22;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.qnum{color:#9A9AA6;font-size:14px;margin-left:auto}
+.progress{height:5px;background:#2a2a32;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#D94E67,#e88aa0);border-radius:99px;transition:width .3s}
+.qcard{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.qcat{color:#D94E67;font-size:13px;letter-spacing:2px;margin-bottom:14px}
+.qtext{font-size:30px;font-weight:700;line-height:1.35}
+.qdesc{color:#9A9AA6;font-size:15px;margin-top:12px;line-height:1.6}
+.ans{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.ans .btn{border-radius:16px;padding:17px;font-size:17px;background:#1C1C22}
+.ans .btn.on{background:#D94E67;border-color:#D94E67;color:#fff;font-weight:700}
+.kw{display:inline-block;background:rgba(217,78,103,.16);color:#e88aa0;border:1px solid rgba(217,78,103,.45);border-radius:999px;padding:6px 13px;margin:0 7px 8px 0;font-size:14px;font-weight:600}
+.profile{font-size:15px;line-height:1.9}
+.profile .dim{color:#9A9AA6}
+.sec h3{margin:0 0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#121216;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 13px;font-size:14px}
+.sec.core .chip{border-color:#D94E67;color:#ffb3c2;background:rgba(217,78,103,.14);font-weight:600}
+details summary{cursor:pointer;font-size:16px;font-weight:600;list-style:none}
+details .chips{margin-top:12px}
+.empty{color:#9A9AA6;font-size:14px}
+.verdict{font-size:17px;line-height:1.7;color:#ffb3c2;font-weight:600}
 </style></head><body><div class="wrap">
-<h1>偏好填写表</h1><div class="sub">直 白 填 · 不 用 装</div>
-
-<section class="page on" id="p1"><div class="card">
-<label>性别（必选）</label>
-<div class="gender"><button type="button" id="gM">男</button><button type="button" id="gF">女</button></div>
-<label>昵称</label><input id="nickname" placeholder="怎么称呼你">
-<label>联系方式</label><input id="contact" placeholder="微信 / QQ / 电话，想留就留">
-<label>城市</label><input id="city" placeholder="只到城市">
-<label>第一次是什么时候</label><input id="firstTime" placeholder="比如 18岁 / 大学 / 还没有">
-<label>经历过几个人</label><select id="partnerCount"><option value="">不说</option><option>0个</option><option>1个</option><option>2-3个</option><option>4-10个</option><option>10个以上</option></select>
-<label>关系状态</label><select id="relationship"><option value="">不说</option><option>单身</option><option>有对象</option><option>已婚</option><option>有主人</option><option>有奴</option><option>有固定炮友</option><option>想找主人</option><option>想找奴</option><option>想找炮友</option></select>
-<label>最刺激的一次经历</label><textarea id="mostExciting" placeholder="直白写"></textarea>
-<label>最大幻想</label><textarea id="biggestFantasy" placeholder="最想被怎么操 / 怎么操别人"></textarea>
-<label>有什么话想对看的人说</label><textarea id="message"></textarea>
-<p class="note">生成结果即同意把填写内容保存给发链接的人看。</p>
-<button class="big" id="toQuiz">开始做题</button>
-</div></section>
-
-<section class="page" id="p2">
-<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><div class="prog" id="prog"></div></div>
-<div id="items"></div>
-<button class="big" id="toResult">生成结果</button>
-<button class="ghost" id="back1">返回改信息</button>
-</section>
-
-<section class="page" id="p3">
-<div class="card"><h2>你是什么属性</h2><div id="bars"></div><div class="verdict" id="verdict"></div></div>
-<div class="card"><h2>喜欢</h2><div class="list" id="like"></div></div>
-<div class="card"><h2>想尝试</h2><div class="list" id="try"></div></div>
-<div class="card"><h2>绝不</h2><div class="list" id="never"></div></div>
-<button class="big" id="copyBtn">一键复制结果</button>
-<button class="ghost" id="back2">返回改答案</button>
-</section>
+<div class="page show" id="page1">
+<h1>偏好填写表</h1><div class="sub">填完生成你的结果</div>
+<div class="card"><h2>个人基础信息</h2>
+<label style="margin-top:0">性别</label><div class="row" id="genderBox">
+<button class="btn" data-v="m">男</button><button class="btn" data-v="f">女</button></div>
+<label>昵称 / 称呼</label><input type="text" id="nickname" placeholder="选填">
+<label>所在城市</label><input type="text" id="city" placeholder="选填">
+<label>联系方式</label><input type="text" id="contact" placeholder="微信 / 其他联系方式，选填">
+<label>经历过几个人</label><div class="tags" id="partnerBox"></div>
+<input type="text" id="partnerManual" placeholder="或者手动输入，选填" style="margin-top:10px">
+<label>最刺激的经历</label><textarea id="mostExciting" rows="2" placeholder="选填"></textarea>
+<label>最想尝试的</label><textarea id="wantTry" rows="2" placeholder="选填"></textarea>
 </div>
+<div class="card"><h2>偏好路径</h2>
+<label style="margin-top:0">角色倾向</label><div class="rolegrid" id="roleBox">
+<button class="btn" data-v="dom">偏主导 (Dom)</button>
+<button class="btn" data-v="sub">偏服从 (Sub)</button>
+<button class="btn" data-v="switch">双向都可以 (Switch)</button>
+<button class="btn" data-v="unsure">还不确定</button></div>
+<label>感兴趣的方向</label><div class="tags" id="dirBox"></div>
+</div></div>
+<div class="page" id="page2">
+<div class="topbar"><button class="back" id="prevBtn">上一题</button><div class="qnum" id="qnum"></div></div>
+<div class="progress"><i id="prog"></i></div>
+<div id="quizArea">
+<div class="card qcard"><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div class="qdesc" id="qdesc"></div></div>
+<div class="ans" id="ansBox"></div></div>
+<div id="extraArea" style="display:none">
+<div class="card"><h2>还有其他想试的吗？</h2>
+<div class="tags" id="extraTags"></div>
+<label>自由补充</label><textarea id="extraText" rows="2" placeholder="或者随便写一句，没有可直接生成"></textarea></div>
+</div></div>
+<div class="page" id="page3"><div id="report"></div></div>
+</div>
+<div class="bottombar"><div class="inner"><button class="mainbtn" id="mainBtn" disabled>开始测试</button></div></div>
 <script>
 var SUBMIT_API="https://preference-submit.877579658.workers.dev";
-var ITEMS=[["深喉含阴茎", "亲密", "把阴茎含到喉咙深处", "b"], ["被深喉", "亲密", "阴茎插进对方喉咙深处", "b"], ["舔阴蒂", "亲密", "用舌头舔阴蒂让对方高潮", "b"], ["被舔阴蒂", "亲密", "阴蒂被舌头舔到高潮", "f"], ["阴道插入", "亲密", "阴茎插入阴道做爱", "b"], ["肛交", "亲密", "阴茎插入肛门", "b"], ["被肛交", "亲密", "肛门被阴茎插入", "b"], ["69式", "亲密", "两个人同时互相口交", "b"], ["手交", "亲密", "用手撸阴茎或抠阴道", "b"], ["足交", "亲密", "用脚刺激阴茎", "b"], ["乳交", "亲密", "阴茎夹在乳房中间抽插", "b"], ["颜射", "亲密", "精液射在脸上", "b"], ["口爆吞精", "亲密", "精液射进嘴里吞下去", "b"], ["阴道内射", "亲密", "精液射进阴道里", "b"], ["肛门内射", "亲密", "精液射进肛门里", "b"], ["灌精堵住", "亲密", "内射后堵住不让精液流出来", "b"], ["精液浴", "亲密", "精液涂满脸和身体", "b"], ["潮吹", "亲密", "被刺激到喷水高潮", "f"], ["前列腺高潮", "亲密", "刺激前列腺射精高潮", "m"], ["跳蛋塞入", "亲密", "跳蛋塞进阴道或肛门震动", "b"], ["震动棒插入", "亲密", "震动棒插入抽插", "b"], ["大号假阳具", "亲密", "大号假阳具插入扩张", "b"], ["肛塞戴出门", "亲密", "戴着肛塞出门走动", "b"], ["阴道扩张", "亲密", "把阴道撑开扩张", "f"], ["肛门扩张", "亲密", "把肛门撑开扩张", "b"], ["拳交", "亲密", "整只手插入阴道或肛门", "b"], ["双插", "亲密", "阴道和肛门同时被插", "f"], ["寸止", "亲密", "快射时停下反复折磨", "b"], ["射精控制", "亲密", "射不射由对方决定", "m"], ["贞操锁", "支配", "阴茎锁起来不能勃起射精", "m"], ["钥匙上交", "支配", "贞操锁钥匙交给对方保管", "m"], ["看伴侣和别人做爱", "绿帽", "当面看伴侣被别人操", "b"], ["门外听伴侣做爱", "绿帽", "隔着门听伴侣和别人做爱", "b"], ["躲衣柜偷看", "绿帽", "躲起来偷看伴侣和别人做爱", "b"], ["被绑着看", "绿帽", "被绑住看着伴侣被别人操", "b"], ["帮伴侣约人", "绿帽", "亲自帮伴侣约做爱对象", "b"], ["楼下等伴侣", "绿帽", "伴侣在楼上做爱你在楼下等", "b"], ["帮伴侣订房买套", "绿帽", "给伴侣和别人订房准备避孕套", "b"], ["事后听讲述", "绿帽", "听伴侣讲和别人做爱的细节", "b"], ["看伴侣做爱照片视频", "绿帽", "看伴侣和别人做爱的照片视频", "b"], ["事后接吻尝味", "绿帽", "伴侣做完回来接吻尝味道", "b"], ["清理伴侣身上的精液", "绿帽", "用嘴清理伴侣身上的精液", "b"], ["伴侣带精液回来", "绿帽", "伴侣带着别人的精液回来给你看", "b"], ["电话听伴侣做爱", "绿帽", "电话或视频直播听伴侣被操", "b"], ["被拿来和别人对比羞辱", "绿帽", "伴侣说别人比你大比你持久", "b"], ["当着伴侣和别人做爱", "绿帽", "让伴侣看着你被别人操", "b"], ["事后讲给伴侣听", "绿帽", "把和别人做爱的细节讲给伴侣", "b"], ["带痕迹回去给伴侣看", "绿帽", "带着吻痕精液回去给伴侣看", "b"], ["让伴侣清理精液", "绿帽", "让伴侣用嘴清理你身上的精液", "b"], ["电话让伴侣听你被操", "绿帽", "做爱时打电话让伴侣听声音", "b"], ["故意让伴侣嫉妒", "绿帽", "故意撩别人让伴侣吃醋兴奋", "b"], ["三人行", "多人", "三个人一起做爱", "b"], ["双飞", "多人", "一个人同时和两个人做爱", "b"], ["交换伴侣", "多人", "两对伴侣交换做爱", "b"], ["群交", "多人", "多个人一起乱交做爱", "b"], ["轮奸扮演", "多人", "被多个人轮流操的扮演", "b"], ["轮流内射", "多人", "多个人轮流内射同一个人", "b"], ["多人灌精", "多人", "多个人把精液灌满阴道或肛门", "b"], ["前后夹击", "多人", "前面后面同时被插", "b"], ["多人抚摸亲吻", "多人", "多双手同时摸遍全身", "b"], ["围观别人做爱", "多人", "在旁边看别人做爱自慰", "b"], ["被围观做爱", "多人", "做爱时被多个人围着看", "b"], ["和陌生人多人做爱", "多人", "和不认识的人一起群交", "b"], ["和熟人多人做爱", "多人", "和朋友熟人一起群交", "b"], ["蒙眼多人", "多人", "蒙着眼被多个人轮流操", "b"], ["排队轮流", "多人", "多个人排队轮流插入", "b"], ["多人口交", "多人", "轮流给多个人口交", "b"], ["多人颜射", "多人", "多个人把精液射在脸上身上", "b"], ["双龙", "多人", "两根阴茎同时插一个洞", "b"], ["捆绑对方", "支配", "把对方绑起来操", "b"], ["被捆绑", "服从", "被绑起来任人操", "b"], ["皮鞭抽打", "疼痛", "用皮鞭抽对方身体", "b"], ["被皮鞭抽打", "疼痛", "被皮鞭抽到发红", "b"], ["打屁股", "疼痛", "把对方屁股打红", "b"], ["被打屁股", "疼痛", "屁股被打红打肿", "b"], ["扇耳光", "疼痛", "扇对方耳光羞辱", "b"], ["被扇耳光", "疼痛", "被扇耳光越打越兴奋", "b"], ["掐脖子", "疼痛", "做爱时掐住对方脖子", "b"], ["被掐脖子", "疼痛", "被掐着脖子操到窒息边缘", "b"], ["滴蜡", "疼痛", "热蜡滴在皮肤上", "b"], ["冰火两重天", "疼痛", "冰块和热水交替刺激", "b"], ["乳夹", "疼痛", "夹子夹住乳头拉扯", "b"], ["阴蒂夹", "疼痛", "夹子夹住阴蒂", "f"], ["电击玩具", "疼痛", "电击刺激阴茎阴蒂乳头", "b"], ["辱骂羞辱对方", "支配", "骂对方母狗贱货", "b"], ["被辱骂", "服从", "被骂母狗贱货越骂越湿越硬", "b"], ["叫主人", "服从", "跪下叫对方主人", "b"], ["跪下口交", "服从", "跪在地上给对方口交", "b"], ["爬行", "服从", "像狗一样在地上爬", "b"], ["项圈牵引", "服从", "戴项圈被牵着走", "b"], ["关笼子", "服从", "被关进笼子里待着", "b"], ["强制高潮", "支配", "不停刺激强迫对方连续高潮", "b"], ["禁止高潮", "服从", "被命令不许高潮不许射", "b"], ["母狗扮演", "服从", "扮演母狗被操被骂", "b"], ["宠物扮演", "服从", "扮演宠物戴耳朵尾巴", "b"], ["尿在身上", "体液", "把尿尿在对方身上脸上", "b"], ["被尿在身上", "体液", "被尿淋满全身", "b"], ["喝尿", "体液", "张嘴喝对方的尿", "b"], ["精液当食物吃", "体液", "把精液拌进食物吃下去", "b"], ["口水交换", "体液", "互相吐口水到嘴里", "b"], ["舔脚", "体液", "舔对方的脚和脚趾", "b"], ["舔鞋", "体液", "跪下舔对方的鞋", "b"], ["闻原味内裤", "体液", "闻穿过的内裤自慰", "b"], ["汗味体味", "体液", "闻腋下汗味兴奋", "b"], ["公共场所做爱", "暴露", "在外面公共地方做爱", "b"], ["车里做爱", "暴露", "在车里做爱被人看见", "b"], ["野外裸露", "暴露", "在野外脱光裸露身体", "b"], ["阳台暴露", "暴露", "在阳台裸露给外面看", "b"], ["拍做爱视频", "暴露", "把做爱过程拍下来", "b"], ["直播做爱", "暴露", "直播做爱给别人看", "b"], ["透视装出门", "暴露", "穿透视衣服出门露点", "b"], ["不穿内裤出门", "暴露", "不穿内裤出门走动", "b"], ["跳蛋遥控逛街", "暴露", "塞跳蛋逛街对方遥控震动", "b"], ["丝袜高跟做爱", "装扮", "穿丝袜高跟鞋不脱做爱", "b"], ["女仆装", "装扮", "穿女仆装伺候主人", "f"], ["兔女郎", "装扮", "穿兔女郎装做爱", "f"], ["护士装", "装扮", "穿护士装角色扮演", "b"], ["空姐制服", "装扮", "穿空姐制服做爱", "f"], ["旗袍开衩", "装扮", "穿开衩旗袍露腿做爱", "f"], ["婚纱做爱", "装扮", "穿婚纱被操", "f"], ["皮衣乳胶", "装扮", "穿皮衣乳胶紧身衣", "b"], ["师生扮演", "装扮", "扮演老师学生做爱", "b"], ["强奸扮演", "装扮", "扮演被强奸挣扎被操", "b"], ["陌生人扮演", "装扮", "假装陌生人搭讪开房", "b"], ["睡奸扮演", "装扮", "假装睡着被操", "b"], ["怀孕扮演", "装扮", "扮演怀孕被内射", "f"], ["裸穿男友衬衫", "装扮", "只穿衬衫里面什么都不穿", "f"], ["开放关系", "关系", "伴侣之外可以和别人做爱", "b"], ["固定炮友", "关系", "长期固定的做爱对象", "b"], ["一夜情", "关系", "和陌生人只做一晚", "b"], ["约炮陌生人", "关系", "网上约陌生人直接做爱", "b"], ["主奴关系", "关系", "长期主人和奴隶关系", "b"], ["长期调教", "关系", "长期被一个人调教控制", "b"], ["共享伴侣", "关系", "把伴侣分享给别人操", "b"], ["卖淫扮演", "关系", "扮演妓女收钱做爱", "b"]];
-var LEVELS=[["SSS","非常喜欢"],["SS","喜欢"],["S","无所谓"],["T","想尝试"],["Q","不喜欢但会做"],["N","绝不"],["W","未知"]];
-var KEY="preference-form-simple-v1";
-var state={gender:"",picks:{},profile:{}};
-try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state=saved;}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var BANK=[{"id": "q_001", "text": "深喉含阴茎", "desc": "把阴茎含到喉咙深处", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_002", "text": "被深喉", "desc": "阴茎插进对方喉咙深处", "gender": "all", "role": "sub", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_003", "text": "舔阴蒂", "desc": "用舌头舔阴蒂让对方高潮", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_004", "text": "被舔阴蒂", "desc": "阴蒂被舌头舔到高潮", "gender": "female", "role": "sub", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_005", "text": "阴道插入", "desc": "阴茎插入阴道做爱", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_006", "text": "肛交", "desc": "阴茎插入肛门", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_007", "text": "被肛交", "desc": "肛门被阴茎插入", "gender": "all", "role": "sub", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_008", "text": "69式", "desc": "两个人同时互相口交", "gender": "all", "role": "all", "category": "intimate", "intensity": 1, "is_rep": false}, {"id": "q_009", "text": "手交", "desc": "用手撸阴茎或抠阴道", "gender": "all", "role": "all", "category": "intimate", "intensity": 1, "is_rep": false}, {"id": "q_010", "text": "足交", "desc": "用脚刺激阴茎", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_011", "text": "乳交", "desc": "阴茎夹在乳房中间抽插", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_012", "text": "颜射", "desc": "精液射在脸上", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_013", "text": "口爆吞精", "desc": "精液射进嘴里吞下去", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_014", "text": "阴道内射", "desc": "精液射进阴道里", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_015", "text": "肛门内射", "desc": "精液射进肛门里", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_016", "text": "灌精堵住", "desc": "内射后堵住不让精液流出来", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_017", "text": "精液浴", "desc": "精液涂满脸和身体", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_018", "text": "潮吹", "desc": "被刺激到喷水高潮", "gender": "female", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_019", "text": "前列腺高潮", "desc": "刺激前列腺射精高潮", "gender": "male", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_020", "text": "跳蛋塞入", "desc": "跳蛋塞进阴道或肛门震动", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_021", "text": "震动棒插入", "desc": "震动棒插入抽插", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_022", "text": "大号假阳具", "desc": "大号假阳具插入扩张", "gender": "all", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_023", "text": "肛塞戴出门", "desc": "戴着肛塞出门走动", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_024", "text": "阴道扩张", "desc": "把阴道撑开扩张", "gender": "female", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_025", "text": "肛门扩张", "desc": "把肛门撑开扩张", "gender": "all", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_026", "text": "拳交", "desc": "整只手插入阴道或肛门", "gender": "all", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_027", "text": "双插", "desc": "阴道和肛门同时被插", "gender": "female", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_028", "text": "寸止", "desc": "快射时停下反复折磨", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_029", "text": "射精控制", "desc": "射不射由对方决定", "gender": "male", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_030", "text": "贞操锁", "desc": "阴茎锁起来不能勃起射精", "gender": "male", "role": "dom", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_031", "text": "钥匙上交", "desc": "贞操锁钥匙交给对方保管", "gender": "male", "role": "dom", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_032", "text": "看伴侣和别人做爱", "desc": "当面看伴侣被别人操", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_033", "text": "门外听伴侣做爱", "desc": "隔着门听伴侣和别人做爱", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_034", "text": "躲衣柜偷看", "desc": "躲起来偷看伴侣和别人做爱", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_035", "text": "被绑着看", "desc": "被绑住看着伴侣被别人操", "gender": "all", "role": "sub", "category": "ntr", "intensity": 3, "is_rep": false}, {"id": "q_036", "text": "帮伴侣约人", "desc": "亲自帮伴侣约做爱对象", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_037", "text": "楼下等伴侣", "desc": "伴侣在楼上做爱你在楼下等", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_038", "text": "帮伴侣订房买套", "desc": "给伴侣和别人订房准备避孕套", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_039", "text": "事后听讲述", "desc": "听伴侣讲和别人做爱的细节", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_040", "text": "看伴侣做爱照片视频", "desc": "看伴侣和别人做爱的照片视频", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": true}, {"id": "q_041", "text": "事后接吻尝味", "desc": "伴侣做完回来接吻尝味道", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_042", "text": "清理伴侣身上的精液", "desc": "用嘴清理伴侣身上的精液", "gender": "all", "role": "all", "category": "ntr", "intensity": 3, "is_rep": false}, {"id": "q_043", "text": "伴侣带精液回来", "desc": "伴侣带着别人的精液回来给你看", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_044", "text": "电话听伴侣做爱", "desc": "电话或视频直播听伴侣被操", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_045", "text": "被拿来和别人对比羞辱", "desc": "伴侣说别人比你大比你持久", "gender": "all", "role": "sub", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_046", "text": "当着伴侣和别人做爱", "desc": "让伴侣看着你被别人操", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_047", "text": "事后讲给伴侣听", "desc": "把和别人做爱的细节讲给伴侣", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_048", "text": "带痕迹回去给伴侣看", "desc": "带着吻痕精液回去给伴侣看", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_049", "text": "让伴侣清理精液", "desc": "让伴侣用嘴清理你身上的精液", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_050", "text": "电话让伴侣听你被操", "desc": "做爱时打电话让伴侣听声音", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_051", "text": "故意让伴侣嫉妒", "desc": "故意撩别人让伴侣吃醋兴奋", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_052", "text": "三人行", "desc": "三个人一起做爱", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_053", "text": "双飞", "desc": "一个人同时和两个人做爱", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_054", "text": "交换伴侣", "desc": "两对伴侣交换做爱", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_055", "text": "群交", "desc": "多个人一起乱交做爱", "gender": "all", "role": "all", "category": "group", "intensity": 3, "is_rep": false}, {"id": "q_056", "text": "轮奸扮演", "desc": "被多个人轮流操的扮演", "gender": "all", "role": "all", "category": "group", "intensity": 3, "is_rep": false}, {"id": "q_057", "text": "轮流内射", "desc": "多个人轮流内射同一个人", "gender": "all", "role": "all", "category": "group", "intensity": 3, "is_rep": false}, {"id": "q_058", "text": "多人灌精", "desc": "多个人把精液灌满阴道或肛门", "gender": "all", "role": "all", "category": "group", "intensity": 3, "is_rep": false}, {"id": "q_059", "text": "前后夹击", "desc": "前面后面同时被插", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_060", "text": "多人抚摸亲吻", "desc": "多双手同时摸遍全身", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_061", "text": "围观别人做爱", "desc": "在旁边看别人做爱自慰", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_062", "text": "被围观做爱", "desc": "做爱时被多个人围着看", "gender": "all", "role": "sub", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_063", "text": "和陌生人多人做爱", "desc": "和不认识的人一起群交", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": true}, {"id": "q_064", "text": "和熟人多人做爱", "desc": "和朋友熟人一起群交", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_065", "text": "蒙眼多人", "desc": "蒙着眼被多个人轮流操", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_066", "text": "排队轮流", "desc": "多个人排队轮流插入", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_067", "text": "多人口交", "desc": "轮流给多个人口交", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_068", "text": "多人颜射", "desc": "多个人把精液射在脸上身上", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_069", "text": "双龙", "desc": "两根阴茎同时插一个洞", "gender": "all", "role": "all", "category": "group", "intensity": 3, "is_rep": false}, {"id": "q_070", "text": "捆绑对方", "desc": "把对方绑起来操", "gender": "all", "role": "dom", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_071", "text": "被捆绑", "desc": "被绑起来任人操", "gender": "all", "role": "sub", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_072", "text": "皮鞭抽打", "desc": "用皮鞭抽对方身体", "gender": "all", "role": "dom", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_073", "text": "被皮鞭抽打", "desc": "被皮鞭抽到发红", "gender": "all", "role": "sub", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_074", "text": "打屁股", "desc": "把对方屁股打红", "gender": "all", "role": "dom", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_075", "text": "被打屁股", "desc": "屁股被打红打肿", "gender": "all", "role": "sub", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_076", "text": "扇耳光", "desc": "扇对方耳光羞辱", "gender": "all", "role": "dom", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_077", "text": "被扇耳光", "desc": "被扇耳光越打越兴奋", "gender": "all", "role": "sub", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_078", "text": "掐脖子", "desc": "做爱时掐住对方脖子", "gender": "all", "role": "dom", "category": "pain", "intensity": 3, "is_rep": false}, {"id": "q_079", "text": "被掐脖子", "desc": "被掐着脖子操到窒息边缘", "gender": "all", "role": "sub", "category": "pain", "intensity": 3, "is_rep": false}, {"id": "q_080", "text": "滴蜡", "desc": "热蜡滴在皮肤上", "gender": "all", "role": "all", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_081", "text": "冰火两重天", "desc": "冰块和热水交替刺激", "gender": "all", "role": "all", "category": "pain", "intensity": 2, "is_rep": true}, {"id": "q_082", "text": "乳夹", "desc": "夹子夹住乳头拉扯", "gender": "all", "role": "all", "category": "pain", "intensity": 2, "is_rep": false}, {"id": "q_083", "text": "阴蒂夹", "desc": "夹子夹住阴蒂", "gender": "female", "role": "all", "category": "pain", "intensity": 2, "is_rep": false}, {"id": "q_084", "text": "电击玩具", "desc": "电击刺激阴茎阴蒂乳头", "gender": "all", "role": "all", "category": "pain", "intensity": 3, "is_rep": false}, {"id": "q_085", "text": "辱骂羞辱对方", "desc": "骂对方母狗贱货", "gender": "all", "role": "dom", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_086", "text": "被辱骂", "desc": "被骂母狗贱货越骂越湿越硬", "gender": "all", "role": "sub", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_087", "text": "叫主人", "desc": "跪下叫对方主人", "gender": "all", "role": "sub", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_088", "text": "跪下口交", "desc": "跪在地上给对方口交", "gender": "all", "role": "sub", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_089", "text": "爬行", "desc": "像狗一样在地上爬", "gender": "all", "role": "sub", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_090", "text": "项圈牵引", "desc": "戴项圈被牵着走", "gender": "all", "role": "sub", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_091", "text": "关笼子", "desc": "被关进笼子里待着", "gender": "all", "role": "sub", "category": "bondage", "intensity": 3, "is_rep": false}, {"id": "q_092", "text": "强制高潮", "desc": "不停刺激强迫对方连续高潮", "gender": "all", "role": "dom", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_093", "text": "禁止高潮", "desc": "被命令不许高潮不许射", "gender": "all", "role": "sub", "category": "bondage", "intensity": 2, "is_rep": true}, {"id": "q_094", "text": "母狗扮演", "desc": "扮演母狗被操被骂", "gender": "all", "role": "sub", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_095", "text": "宠物扮演", "desc": "扮演宠物戴耳朵尾巴", "gender": "all", "role": "sub", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_096", "text": "尿在身上", "desc": "把尿尿在对方身上脸上", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_097", "text": "被尿在身上", "desc": "被尿淋满全身", "gender": "all", "role": "sub", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_098", "text": "喝尿", "desc": "张嘴喝对方的尿", "gender": "all", "role": "all", "category": "intimate", "intensity": 3, "is_rep": false}, {"id": "q_099", "text": "精液当食物吃", "desc": "把精液拌进食物吃下去", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_100", "text": "口水交换", "desc": "互相吐口水到嘴里", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_101", "text": "舔脚", "desc": "舔对方的脚和脚趾", "gender": "all", "role": "all", "category": "intimate", "intensity": 1, "is_rep": false}, {"id": "q_102", "text": "舔鞋", "desc": "跪下舔对方的鞋", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_103", "text": "闻原味内裤", "desc": "闻穿过的内裤自慰", "gender": "all", "role": "all", "category": "intimate", "intensity": 2, "is_rep": false}, {"id": "q_104", "text": "汗味体味", "desc": "闻腋下汗味兴奋", "gender": "all", "role": "all", "category": "intimate", "intensity": 1, "is_rep": false}, {"id": "q_105", "text": "公共场所做爱", "desc": "在外面公共地方做爱", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_106", "text": "车里做爱", "desc": "在车里做爱被人看见", "gender": "all", "role": "all", "category": "public", "intensity": 1, "is_rep": true}, {"id": "q_107", "text": "野外裸露", "desc": "在野外脱光裸露身体", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_108", "text": "阳台暴露", "desc": "在阳台裸露给外面看", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_109", "text": "拍做爱视频", "desc": "把做爱过程拍下来", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_110", "text": "直播做爱", "desc": "直播做爱给别人看", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_111", "text": "透视装出门", "desc": "穿透视衣服出门露点", "gender": "all", "role": "all", "category": "public", "intensity": 1, "is_rep": true}, {"id": "q_112", "text": "不穿内裤出门", "desc": "不穿内裤出门走动", "gender": "all", "role": "all", "category": "public", "intensity": 1, "is_rep": false}, {"id": "q_113", "text": "跳蛋遥控逛街", "desc": "塞跳蛋逛街对方遥控震动", "gender": "all", "role": "all", "category": "public", "intensity": 2, "is_rep": true}, {"id": "q_114", "text": "丝袜高跟做爱", "desc": "穿丝袜高跟鞋不脱做爱", "gender": "all", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": true}, {"id": "q_115", "text": "女仆装", "desc": "穿女仆装伺候主人", "gender": "female", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": false}, {"id": "q_116", "text": "兔女郎", "desc": "穿兔女郎装做爱", "gender": "female", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": false}, {"id": "q_117", "text": "护士装", "desc": "穿护士装角色扮演", "gender": "all", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": true}, {"id": "q_118", "text": "空姐制服", "desc": "穿空姐制服做爱", "gender": "female", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": false}, {"id": "q_119", "text": "旗袍开衩", "desc": "穿开衩旗袍露腿做爱", "gender": "female", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": false}, {"id": "q_120", "text": "婚纱做爱", "desc": "穿婚纱被操", "gender": "female", "role": "all", "category": "roleplay", "intensity": 2, "is_rep": true}, {"id": "q_121", "text": "皮衣乳胶", "desc": "穿皮衣乳胶紧身衣", "gender": "all", "role": "all", "category": "roleplay", "intensity": 2, "is_rep": true}, {"id": "q_122", "text": "师生扮演", "desc": "扮演老师学生做爱", "gender": "all", "role": "all", "category": "roleplay", "intensity": 2, "is_rep": true}, {"id": "q_123", "text": "强奸扮演", "desc": "扮演被强奸挣扎被操", "gender": "all", "role": "all", "category": "roleplay", "intensity": 3, "is_rep": true}, {"id": "q_124", "text": "陌生人扮演", "desc": "假装陌生人搭讪开房", "gender": "all", "role": "all", "category": "roleplay", "intensity": 2, "is_rep": true}, {"id": "q_125", "text": "睡奸扮演", "desc": "假装睡着被操", "gender": "all", "role": "all", "category": "roleplay", "intensity": 3, "is_rep": false}, {"id": "q_126", "text": "怀孕扮演", "desc": "扮演怀孕被内射", "gender": "female", "role": "all", "category": "roleplay", "intensity": 2, "is_rep": true}, {"id": "q_127", "text": "裸穿男友衬衫", "desc": "只穿衬衫里面什么都不穿", "gender": "female", "role": "all", "category": "roleplay", "intensity": 1, "is_rep": false}, {"id": "q_128", "text": "开放关系", "desc": "伴侣之外可以和别人做爱", "gender": "all", "role": "all", "category": "group", "intensity": 1, "is_rep": false}, {"id": "q_129", "text": "固定炮友", "desc": "长期固定的做爱对象", "gender": "all", "role": "all", "category": "group", "intensity": 1, "is_rep": false}, {"id": "q_130", "text": "一夜情", "desc": "和陌生人只做一晚", "gender": "all", "role": "all", "category": "group", "intensity": 1, "is_rep": false}, {"id": "q_131", "text": "约炮陌生人", "desc": "网上约陌生人直接做爱", "gender": "all", "role": "all", "category": "group", "intensity": 2, "is_rep": false}, {"id": "q_132", "text": "主奴关系", "desc": "长期主人和奴隶关系", "gender": "all", "role": "all", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_133", "text": "长期调教", "desc": "长期被一个人调教控制", "gender": "all", "role": "all", "category": "verbal", "intensity": 2, "is_rep": true}, {"id": "q_134", "text": "共享伴侣", "desc": "把伴侣分享给别人操", "gender": "all", "role": "all", "category": "ntr", "intensity": 2, "is_rep": false}, {"id": "q_135", "text": "卖淫扮演", "desc": "扮演妓女收钱做爱", "gender": "all", "role": "all", "category": "verbal", "intensity": 2, "is_rep": false}];
+var DIRS=[["ntr","绿帽/NTR"],["public","露阴/被看"],["group","多人互动"],["pain","疼痛/刺激"],["roleplay","装扮/角色扮演"],["bondage","束缚/控制"],["verbal","语言/精神调教"]];
+var DIRLABEL={};DIRS.forEach(function(d){DIRLABEL[d[0]]=d[1];});DIRLABEL.intimate="亲密性爱";
+var ANSWERS=[[3,"非常喜欢 / 强烈想试"],[2,"比较喜欢"],[1,"看情况 / 可尝试"],[0,"完全不行 / 雷区"]];
+var state={gender:"",role:"",dirs:[],dirUnsure:false,partner:"",questions:[],idx:0,picks:{},extraTags:[],page:1};
 function $(id){return document.getElementById(id);}
-function show(n){[1,2,3].forEach(function(i){$("p"+i).classList.toggle("on",i===n);});window.scrollTo(0,0);}
-var FIELDS=["nickname","contact","city","firstTime","partnerCount","relationship","mostExciting","biggestFantasy","message"];
-FIELDS.forEach(function(f){if(state.profile[f])$(f).value=state.profile[f];$(f).addEventListener("input",function(){state.profile[f]=$(f).value;save();});});
-function setGender(g){state.gender=g;$("gM").classList.toggle("sel",g==="m");$("gF").classList.toggle("sel",g==="f");save();}
-$("gM").onclick=function(){setGender("m");};$("gF").onclick=function(){setGender("f");};
-if(state.gender)setGender(state.gender);
-function visible(){return ITEMS.map(function(it,i){return{i:i,it:it};}).filter(function(x){return x.it[3]==="b"||x.it[3]===state.gender;});}
-function render(){
- var box=$("items");box.innerHTML="";
- visible().forEach(function(x){
-  var d=document.createElement("div");d.className="item";
-  var nm=document.createElement("div");nm.className="nm";
-  var t=document.createElement("span");t.textContent=x.it[0];nm.appendChild(t);
-  var q=document.createElement("button");q.className="q";q.textContent="?";nm.appendChild(q);d.appendChild(nm);
-  var desc=document.createElement("div");desc.className="desc";desc.textContent=x.it[2];desc.hidden=true;d.appendChild(desc);
-  q.onclick=function(){desc.hidden=!desc.hidden;};
-  var lv=document.createElement("div");lv.className="lvls";
-  LEVELS.forEach(function(L){
-   var b=document.createElement("button");b.className="lv";b.dataset.code=L[0];b.textContent=L[1];
-   if(state.picks[x.i]===L[0])b.classList.add("sel");
-   b.onclick=function(){state.picks[x.i]=L[0];save();render();};
-   lv.appendChild(b);
-  });
-  d.appendChild(lv);box.appendChild(d);
- });
- var vis=visible(),done=vis.filter(function(x){return state.picks[x.i];}).length;
- $("fill").style.width=(vis.length?done/vis.length*100:0)+"%";
- $("prog").textContent=done+" / "+vis.length;
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function genderOk(q){return q.gender==="all"||(state.gender==="m"&&q.gender==="male")||(state.gender==="f"&&q.gender==="female");}
+function roleOk(q){if(state.role==="dom")return q.role==="dom"||q.role==="all";if(state.role==="sub")return q.role==="sub"||q.role==="all";return true;}
+function pool(cat){return BANK.filter(function(q){return q.category===cat&&genderOk(q)&&roleOk(q);});}
+function pickSpread(list,n){if(list.length<=n)return list.slice();var out=[],step=list.length/n;for(var i=0;i<n;i++)out.push(list[Math.floor(i*step)]);return out;}
+function buildQuestions(){
+ var qs=[],seen={};
+ function add(list){list.forEach(function(q){if(!seen[q.id]){seen[q.id]=1;qs.push(q);}});}
+ if(state.dirUnsure){
+   DIRS.forEach(function(d){var reps=pool(d[0]).filter(function(q){return q.is_rep;});add(pickSpread(reps.length?reps:pool(d[0]),4));});
+   add(pickSpread(pool("intimate"),4));
+ }else{
+   add(pickSpread(pool("intimate"),8));
+   var per=Math.max(6,Math.floor(30/Math.max(1,state.dirs.length)));
+   state.dirs.forEach(function(c){add(pickSpread(pool(c),per));});
+   if(qs.length<25){var rest=BANK.filter(function(q){return genderOk(q)&&roleOk(q)&&!seen[q.id]&&state.dirs.indexOf(q.category)>=0;});add(pickSpread(rest,25-qs.length));}
+   if(qs.length>40)qs=qs.slice(0,40);
+ }
+ return qs;
 }
-$("toQuiz").onclick=function(){if(!state.gender){alert("先选性别");return;}render();show(2);};
-$("back1").onclick=function(){show(1);};
-$("back2").onclick=function(){render();show(2);};
-var SCORE={SSS:100,SS:80,S:50,T:65,Q:25,N:0,W:null};
-var VERDICT={
- "绿帽":["你就是个天生爱看伴侣被别人操的绿帽，越羞辱越兴奋。","你就是个欠操的母狗，当着伴侣的面被别人操才最爽。"],
- "多人":["你就是个欠轮的，一根根本喂不饱你。","你就是个天生挨轮的母狗，人越多你越骚。"],
- "亲密":["你就是个满脑子做爱的人，嘴和下面都闲不住。","你就是个天生挨操的母狗，越操越骚。"],
- "支配":["你就是个天生当主人的，喜欢把人玩到求饶。","你就是个强势的女王，男人跪下你才兴奋。"],
- "服从":["你就是个天生当奴的，被命令被羞辱才硬。","你就是个天生母狗，主人说什么你做什么。"],
- "疼痛":["你就是个欠打的，越疼越兴奋。","你就是个欠抽的母狗，打红了才爽。"],
- "体液":["你就是个重口味的，精液尿液全往身上招呼。","你就是个脏母狗，越脏越兴奋。"],
- "暴露":["你就是个露阴癖，越多人看越兴奋。","你就是个骚母狗，就爱露给别人看。"],
- "装扮":["你就是个制服控，穿上就不像话。","你就是个骚货，制服一穿就欠操。"],
- "关系":["你就是个闲不住的，一个人根本不够。","你就是个浪母狗，换着人操才满足。"]};
-function result(){
- var cats={},vis=visible();
- vis.forEach(function(x){var c=x.it[1];cats[c]=cats[c]||{s:0,n:0};var v=SCORE[state.picks[x.i]];if(v!==null&&v!==undefined){cats[c].s+=v;cats[c].n++;}});
- var rows=Object.keys(cats).map(function(c){return[c,cats[c].n?Math.round(cats[c].s/cats[c].n):0];}).sort(function(a,b){return b[1]-a[1];});
- $("bars").innerHTML=rows.map(function(r){return '<div class="row"><div class="lab">'+r[0]+'</div><div class="track"><div class="fill" style="width:'+r[1]+'%"></div></div><div class="pct">'+r[1]+'%</div></div>';}).join("");
- var top=rows.length?rows[0][0]:"亲密";
- var verdict=(VERDICT[top]||VERDICT["亲密"])[state.gender==="f"?1:0];
- $("verdict").textContent=verdict;
- function names(codes){return vis.filter(function(x){return codes.indexOf(state.picks[x.i])>=0;}).map(function(x){return x.it[0];}).join("、")||"无";}
- $("like").textContent=names(["SSS","SS"]);$("try").textContent=names(["T"]);$("never").textContent=names(["N"]);
- var text="性别："+(state.gender==="f"?"女":"男")+"\n属性："+rows.map(function(r){return r[0]+r[1]+"%";}).join(" ")+"\n判定："+verdict+"\n喜欢："+names(["SSS","SS"])+"\n想尝试："+names(["T"])+"\n绝不："+names(["N"]);
- return{verdict:verdict,text:text};
+function refreshMain(){
+ var b=$("mainBtn");
+ if(state.page===1){
+   var ready=state.gender&&state.role&&(state.dirs.length||state.dirUnsure);
+   if(ready){var n=buildQuestions().length;b.textContent="开始测试（约 "+n+" 题 · "+Math.max(1,Math.round(n/12))+" 分钟）";b.disabled=false;}
+   else{b.textContent="开始测试";b.disabled=true;}
+ }else if(state.page===2){
+   if(state.idx>=state.questions.length){b.textContent="生成我的结果";b.disabled=false;}
+   else{b.textContent="答完自动进入下一题";b.disabled=true;}
+ }else{b.textContent="保存结果长图";b.disabled=false;}
 }
-function autoSubmit(r){
+function bindSingle(boxId,key,cb){$(boxId).addEventListener("click",function(e){var t=e.target.closest(".btn");if(!t)return;state[key]=t.dataset.v;Array.prototype.forEach.call($(boxId).children,function(c){c.classList.toggle("on",c===t);});if(cb)cb();refreshMain();});}
+bindSingle("genderBox","gender",renderDirs);
+bindSingle("roleBox","role");
+["0","1-2","3-5","6-10","10+"].forEach(function(v){var b=document.createElement("button");b.className="btn";b.textContent=v;b.onclick=function(){state.partner=v;$("partnerManual").value="";Array.prototype.forEach.call($("partnerBox").children,function(c){c.classList.toggle("on",c===b);});};$("partnerBox").appendChild(b);});
+function dirLabel(c){if(state.gender==="f"&&c==="ntr")return "女绿/NTR";return DIRLABEL[c];}
+function renderDirs(){
+ var box=$("dirBox");box.innerHTML="";
+ DIRS.forEach(function(d){var b=document.createElement("button");b.className="btn"+(state.dirs.indexOf(d[0])>=0?" on":"");b.textContent=dirLabel(d[0]);
+  b.onclick=function(){state.dirUnsure=false;var i=state.dirs.indexOf(d[0]);if(i>=0)state.dirs.splice(i,1);else state.dirs.push(d[0]);renderDirs();refreshMain();};box.appendChild(b);});
+ var u=document.createElement("button");u.className="btn unsure"+(state.dirUnsure?" on":"");u.textContent="还不确定 / 帮我测测";
+ u.onclick=function(){state.dirUnsure=!state.dirUnsure;if(state.dirUnsure)state.dirs=[];renderDirs();refreshMain();};box.appendChild(u);
+}
+renderDirs();
+function showPage(p){state.page=p;[1,2,3].forEach(function(i){$("page"+i).classList.toggle("show",i===p);});window.scrollTo(0,0);refreshMain();}
+function renderQuestion(){
+ var total=state.questions.length;
+ if(state.idx>=total){$("quizArea").style.display="none";$("extraArea").style.display="block";$("qnum").textContent="补充";$("prog").style.width="100%";renderExtra();refreshMain();return;}
+ $("quizArea").style.display="block";$("extraArea").style.display="none";
+ var q=state.questions[state.idx];
+ $("qnum").textContent=(state.idx+1)+" / "+total;
+ $("prog").style.width=(state.idx/total*100)+"%";
+ $("qcat").textContent=dirLabel(q.category);
+ $("qtext").textContent=q.text;$("qdesc").textContent=q.desc||"";
+ var box=$("ansBox");box.innerHTML="";
+ ANSWERS.forEach(function(a){var b=document.createElement("button");b.className="btn"+(state.picks[q.id]===a[0]?" on":"");b.textContent=a[1];
+  b.onclick=function(){state.picks[q.id]=a[0];Array.prototype.forEach.call(box.children,function(c){c.classList.remove("on");});b.classList.add("on");
+   setTimeout(function(){state.idx++;renderQuestion();},250);};box.appendChild(b);});
+ refreshMain();
+}
+$("prevBtn").onclick=function(){if(state.idx>0){state.idx--;renderQuestion();}else showPage(1);};
+function renderExtra(){
+ var box=$("extraTags");box.innerHTML="";
+ var others=DIRS.filter(function(d){return state.dirUnsure||state.dirs.indexOf(d[0])<0;});
+ others.forEach(function(d){var light=BANK.filter(function(q){return q.category===d[0]&&q.intensity===1&&genderOk(q);}).slice(0,2);
+  var labels=light.length?light.map(function(q){return q.text;}):[dirLabel(d[0])];
+  labels.forEach(function(l){var b=document.createElement("button");b.className="btn"+(state.extraTags.indexOf(l)>=0?" on":"");b.textContent=l;
+   b.onclick=function(){var i=state.extraTags.indexOf(l);if(i>=0)state.extraTags.splice(i,1);else state.extraTags.push(l);b.classList.toggle("on");};box.appendChild(b);});});
+}
+function catScores(){
+ var agg={};
+ state.questions.forEach(function(q){var s=state.picks[q.id];if(s===undefined)return;if(!agg[q.category])agg[q.category]={sum:0,n:0,ones:0};agg[q.category].sum+=s;agg[q.category].n++;if(s===1)agg[q.category].ones++;});
+ return Object.keys(agg).map(function(c){return{cat:c,avg:agg[c].sum/agg[c].n,ones:agg[c].ones};}).sort(function(a,b){return b.avg-a.avg;});
+}
+function roleJudge(){
+ var d={sum:0,n:0},s={sum:0,n:0};
+ state.questions.forEach(function(q){var v=state.picks[q.id];if(v===undefined)return;if(q.role==="dom"){d.sum+=v;d.n++;}if(q.role==="sub"){s.sum+=v;s.n++;}});
+ var da=d.n?d.sum/d.n:0,sa=s.n?s.sum/s.n:0;
+ if(Math.abs(da-sa)<0.4)return "双向都可以 (Switch)";
+ return da>sa?"偏主导 (Dom)":"偏服从 (Sub)";
+}
+function buildResult(){
+ var scores=catScores();
+ var keywords=scores.filter(function(x){return x.avg>=1.5;}).slice(0,3).map(function(x){return dirLabel(x.cat);});
+ if(!keywords.length&&scores.length)keywords=[dirLabel(scores[0].cat)];
+ var roleText={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",unsure:"还不确定"}[state.role];
+ var judged="";
+ if(state.role==="unsure"||state.dirUnsure){
+   var potential=scores.slice().sort(function(a,b){return b.ones-a.ones;})[0];
+   judged="判定主偏向："+roleJudge()+" · "+(scores[0]?dirLabel(scores[0].cat):"")+(potential&&potential.ones?"；潜在可开发："+dirLabel(potential.cat):"");
+ }
+ var groups={3:[],2:[],1:[],0:[]};
+ state.questions.forEach(function(q){var s=state.picks[q.id];if(s!==undefined)groups[s].push(q.text);});
+ var extra=[];if($("wantTry").value.trim())extra.push($("wantTry").value.trim());
+ extra=extra.concat(state.extraTags);if($("extraText").value.trim())extra.push($("extraText").value.trim());
+ var verdict=keywords.length?("骨子里最吃"+keywords.join("、")+"这一套，越对味越放得开。"):"还没测出明显偏好，慢慢试。";
+ function chips(list){return list.length?'<div class="chips">'+list.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join("")+'</div>':'<div class="empty">无</div>';}
+ var html='<h1>我的结果</h1><div class="sub">偏好画像</div>';
+ html+='<div class="card"><div class="profile">';
+ if($("nickname").value.trim())html+='<div>'+esc($("nickname").value.trim())+'</div>';
+ html+='<div><span class="dim">性别</span> '+(state.gender==="f"?"女":"男")+($("city").value.trim()?'　<span class="dim">城市</span> '+esc($("city").value.trim()):'')+'</div>';
+ html+='<div><span class="dim">角色倾向</span> '+esc(roleText)+'</div>';
+ if(judged)html+='<div>'+esc(judged)+'</div>';
+ html+='</div><div style="margin-top:12px">'+keywords.map(function(k){return '<span class="kw">'+esc(k)+'</span>';}).join("")+'</div>';
+ html+='<div class="verdict" style="margin-top:8px">'+esc(verdict)+'</div></div>';
+ html+='<div class="card sec core"><h3>🔥 核心偏好</h3>'+chips(groups[3])+'</div>';
+ html+='<div class="card sec"><h3>✨ 明确喜欢</h3>'+chips(groups[2])+'</div>';
+ html+='<div class="card sec"><h3>🌱 可开发 / 看氛围</h3>'+chips(groups[1])+'</div>';
+ html+='<div class="card sec"><details><summary>🚫 绝对雷区（'+groups[0].length+'）</summary>'+chips(groups[0])+'</details></div>';
+ if(extra.length)html+='<div class="card sec"><h3>💡 额外想试的</h3>'+chips(extra)+'</div>';
+ $("report").innerHTML=html;
+ var lines=["性别："+(state.gender==="f"?"女":"男"),"角色倾向："+roleText];
+ if(judged)lines.push(judged);
+ lines.push("核心关键词："+keywords.join("、"),"判定："+verdict,
+  "核心偏好(3分)："+(groups[3].join("、")||"无"),
+  "明确喜欢(2分)："+(groups[2].join("、")||"无"),
+  "可开发(1分)："+(groups[1].join("、")||"无"),
+  "绝对雷区(0分)："+(groups[0].join("、")||"无"),
+  "额外想试："+(extra.join("、")||"无"));
+ return{verdict:verdict,text:lines.join("\n"),keywords:keywords};
+}
+function silentSubmit(r){
  var payload={adultConfirmed:true,consent:true,gender:state.gender,picks:state.picks,
-  profile:{nickname:state.profile.nickname||"",contact:state.profile.contact||"",city:state.profile.city||"",
-   firstTime:state.profile.firstTime||"",partnerCount:state.profile.partnerCount||"",
-   relationship:state.profile.relationship?[state.profile.relationship]:[],
-   mostExciting:state.profile.mostExciting||"",biggestFantasy:state.profile.biggestFantasy||"",
-   message:state.profile.message||""},
+  profile:{nickname:$("nickname").value.trim(),contact:$("contact").value.trim(),city:$("city").value.trim(),
+   partnerCount:$("partnerManual").value.trim()||state.partner,
+   relationship:[state.role],mostExciting:$("mostExciting").value.trim(),
+   biggestFantasy:$("wantTry").value.trim(),message:$("extraText").value.trim()},
   verdict:r.verdict,resultText:r.text};
  var fp=JSON.stringify(payload),h=0;for(var i=0;i<fp.length;i++)h=(h*31+fp.charCodeAt(i))>>>0;
- var sentKey=KEY+"-sent-"+h;
+ var sentKey="pref-v2-sent-"+h;
  try{if(localStorage.getItem(sentKey))return;}catch(e){}
  fetch(SUBMIT_API+"/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:fp})
   .then(function(res){if(res.ok){try{localStorage.setItem(sentKey,"1");}catch(e){}}}).catch(function(){});
 }
-$("toResult").onclick=function(){var r=result();show(3);autoSubmit(r);};
-$("copyBtn").onclick=function(){var r=result();if(navigator.clipboard)navigator.clipboard.writeText(r.text);};
+$("mainBtn").onclick=function(){
+ if(state.page===1){state.questions=buildQuestions();state.idx=0;state.picks={};showPage(2);renderQuestion();}
+ else if(state.page===2&&state.idx>=state.questions.length){var r=buildResult();silentSubmit(r);showPage(3);}
+ else if(state.page===3){
+   if(window.html2canvas){html2canvas($("report"),{backgroundColor:"#121216",scale:2}).then(function(cv){
+     var a=document.createElement("a");a.download="偏好结果.png";a.href=cv.toDataURL("image/png");a.click();
+   }).catch(function(){alert("生成图片失败，请截图保存");});}
+   else alert("生成图片失败，请截图保存");
+ }
+};
+refreshMain();
 </script></body></html>
