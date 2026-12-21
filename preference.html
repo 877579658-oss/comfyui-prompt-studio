@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>偏好测试</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -291,10 +292,10 @@ function catName(c){if(c==="ntr1")return S.gender==="female"?"淫妻":(S.gender=
 function likedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="like");}
 function dislikedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="dislike");}
 const ROLENAME={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
-const LS="preference-final-v7-ntrsplit";
+const VERSION="v8-heavyfirst";const LS="preference-final-"+VERSION;
 const source_tag=new URLSearchParams(location.search).get("from")||"";
-let S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
-try{const saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved&&saved.page!=="page3")S=Object.assign(S,saved);}catch(e){}
+let S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+try{Object.keys(localStorage).filter(k=>k.startsWith("preference-final-")&&k!==LS).forEach(k=>localStorage.removeItem(k));const saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved&&saved.version===VERSION&&saved.page!=="page3")S=Object.assign(S,saved);else if(saved)localStorage.removeItem(LS);}catch(e){}
 let locked=false,submitted=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -323,7 +324,7 @@ function draw(){
    const items=itemsForTag(p,t).filter(q=>!seen.has(q.id)).sort((a,b)=>a.intensity-b.intensity);
    items.forEach(q=>seen.add(q.id));groupMap[t]={tag:t,items,probe:false};
  }
- let groups=liked.map(t=>groupMap[t]);
+ let groups=allocOrder.map(t=>groupMap[t]); // 显示顺序：选中的重口标签（血腥/黄金圣水/体液）排最前面先出
  for(const t of middle){
    const items=probeForTag(p,t).filter(q=>!seen.has(q.id));
    items.forEach(q=>{seen.add(q.id);probeMap[q.id]=t;});
@@ -391,7 +392,14 @@ $("startBtn").onclick=()=>{
  const tip=$("missingTip");
  if(miss.length){tip.textContent="还缺必填："+miss.join("、")+"，填完再开始";tip.style.display="block";targets.forEach(e=>e.classList.add("miss"));targets[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
  tip.style.display="none";
- const drawn=draw();S.questions=drawn.questions.map(q=>q.id);S.probeMap=drawn.probeMap;S.probeDone=[];S.appended=[];[...new Set(Object.values(S.probeMap))].forEach(t=>checkProbe(t,S.questions.length));const first=S.questions.findIndex(id=>!(id in S.answers)&&!(S.skipped||[]).includes(id));S.idx=first<0?S.questions.length:first;save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else{renderQ();show("page2");}};
+ const sig=[VERSION,S.gender,S.role,S.uncertain?"u":"",...TAGS.map(([t])=>t+":"+((S.pref||{})[t]||""))].join("|");
+ if(sig!==S.deckSig||!S.questions.length){ // 选择变了=新测试：清旧答案强制重抽，避免已答题被跳过、圣水题看不见
+   S.deckSig=sig;S.answers={};S.skipped=[];S.extraDone=[];S.extraTags=[];
+   const drawn=draw();S.questions=drawn.questions.map(q=>q.id);S.probeMap=drawn.probeMap;S.probeDone=[];S.appended=[];S.idx=0;
+ } else { // 同选择断点续填：保留原题单和已答
+   const first=S.questions.findIndex(id=>!(id in S.answers)&&!(S.skipped||[]).includes(id));S.idx=first<0?S.questions.length:first;
+ }
+ save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else{renderQ();show("page2");}};
 function curQ(){return BANK.find(q=>q.id===S.questions[S.idx]);}
 function renderQ(){
  const q=curQ();if(!q){renderSupp();show("pageSupp");return;}
@@ -520,7 +528,7 @@ $("saveImg").onclick=async()=>{
 };
 $("retest").onclick=()=>{
  try{localStorage.removeItem(LS);}catch(e){}
- S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+ S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
  submitted=false;$("genBtn").disabled=false;syncPage1();show("page1");
 };
 syncPage1();
