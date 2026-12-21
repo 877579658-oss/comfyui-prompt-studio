@@ -55,7 +55,52 @@ button.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line
 .checks input{accent-color:var(--accent)}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0}
 .agree input{margin-top:3px;accent-color:var(--accent);width:18px;height:18px;flex:none}
-.modebar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.modebar button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}.modebar button.on{background:var(--accent);color:#fff;border-color:var(--accent)}</style></head><body>
+.modebar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.modebar button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}.modebar button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* 精致视觉层 2026-12-21 */
+:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2a2320;--sub:#8a7d72;--line:#e8ddd0;--bar:rgba(255,253,249,.88);--accent:#7c1d2e;--accent2:#c08a3e;--track:#eadfd2;--chip:#f3ece2;--chipink:#7d6f61}
+@media(prefers-color-scheme:dark){:root{--bg:#171310;--card:#211b17;--ink:#f2e9de;--sub:#ab9c8c;--line:#382e26;--bar:rgba(23,19,16,.88);--accent:#d98a94;--accent2:#d9b078;--track:#332920;--chip:#2a221c;--chipink:#b3a28f}}
+body{background:radial-gradient(120% 60% at 50% -10%,rgba(192,138,62,.14),transparent 60%),var(--bg);letter-spacing:.01em}
+.wrap{max-width:720px;padding:0 18px}
+header.top{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 0 10px}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:22px;font-weight:700;letter-spacing:.14em}
+.count{letter-spacing:.06em}.count b{font-size:19px}
+.track{height:6px;margin:10px 0}.fill{background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .35s ease}
+.legend{gap:6px 14px}.lg{font-size:12.5px}.lg i{width:10px;height:10px;border-radius:50%}
+.intro{font-size:14.5px;line-height:1.75;margin:20px 4px 14px}
+.genderbox,.profile,.item,.result{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(90,60,30,.06);padding:20px 18px;margin:0 0 14px}
+.gtitle{font-family:"Songti SC","STSong",serif;font-size:17px;letter-spacing:.1em}
+.gbtn{padding:18px 0;border-radius:16px;background:var(--chip);font-family:"Songti SC","STSong",serif;letter-spacing:.3em;transition:all .2s}
+.gbtn.on{background:linear-gradient(135deg,var(--accent),#5d1422);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(124,29,46,.28)}
+.profile h2,.result h2{font-family:"Songti SC","STSong",serif;letter-spacing:.08em;font-size:17px}
+.frow label{letter-spacing:.05em}
+.frow input,.frow select,.frow textarea,.namebox input{border-radius:12px;padding:12px 14px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.frow input:focus,.frow select:focus,.frow textarea:focus,.namebox input:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(192,138,62,.18)}
+.checks label{padding:7px 14px;background:var(--chip);border-color:transparent;transition:all .15s}
+.checks label:has(input:checked){background:var(--accent);color:#fff}
+.item{padding:18px;transition:box-shadow .2s}
+.nm{font-size:16.5px;letter-spacing:.03em}
+.q{width:24px;height:24px;font-size:13px;background:transparent}
+.desc{line-height:1.7;padding:10px 12px;border-radius:12px}
+.lvls{gap:7px;margin-top:14px}
+.lv{padding:11px 2px;border-radius:99px;border:1px solid transparent;background:var(--chip);font-size:13.5px;transition:all .15s}
+.lv:active{transform:scale(.96)}
+.lv.on-SSS{background:linear-gradient(135deg,#8f1d2e,#5d1422);color:#fff;box-shadow:0 6px 16px rgba(124,29,46,.3)}
+.lv.on-SS{background:#c94f5e;color:#fff}.lv.on-S{background:#e3b505;color:#3a2f00}
+.lv.on-T{background:#2e9e5b;color:#fff}.lv.on-Q{background:#e07b24;color:#fff}
+.lv.on-N{background:#6b7280;color:#fff}.lv.on-W{background:#d8d2c8;color:#4a4238}
+.modebar{gap:8px;margin:0 0 14px}
+.modebar button{padding:11px 4px;border-radius:99px;background:var(--card);letter-spacing:.05em;transition:all .15s}
+.modebar button.on{background:linear-gradient(135deg,var(--accent),#5d1422);color:#fff;border-color:transparent}
+.bar-row{margin:9px 0}.bar-row .bt{height:10px}
+.bar-row .bf{background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s ease}
+.summary{line-height:1.75;padding:14px 16px;border-radius:14px}
+.verdict{font-family:"Songti SC","STSong",serif;border:1px solid var(--accent2);background:linear-gradient(160deg,var(--chip),var(--card));font-size:23px;padding:24px 20px;border-radius:20px;letter-spacing:.03em}
+textarea{border-radius:14px;line-height:1.7;padding:14px}
+.bottombar{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--bar)}
+button.primary{background:linear-gradient(135deg,var(--accent),#5d1422);border-radius:99px;padding:12px 24px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(124,29,46,.25)}
+button.ghost{border-radius:99px;padding:12px 18px}
+footer{line-height:1.8;margin:26px 0 12px;letter-spacing:.04em}
+</style></head><body>
 <header class="top"><div class="wrap">
 <div class="toprow"><h1>偏好填写表</h1><div class="count">已填 <b id="doneNum">0</b> / <span id="totalNum">247</span></div></div>
 <div class="track"><div class="fill" id="fill"></div></div>
