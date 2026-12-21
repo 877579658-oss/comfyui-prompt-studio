@@ -67,7 +67,7 @@ details summary::-webkit-details-marker{display:none}
 .qrbox img{width:132px;height:132px;background:#fff;padding:8px;border-radius:12px}
 .qrbox p{color:var(--sub);font-size:13px;letter-spacing:.15em;margin:10px 0 0}
 .pctrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.pctrow .pn{width:86px;color:var(--text)}.pctbar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}.pctbar i{display:block;height:100%;background:linear-gradient(90deg,#D94E67,#F08CA0)}.pctrow .pv{width:44px;text-align:right;color:var(--sub)}
-.miss{outline:2px solid #D94E67!important;outline-offset:3px;border-radius:12px}.missing{display:none;color:#F08CA0;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.6}.heavyrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.heavyrow .hn{width:76px;font-size:15px}.heavyrow .chip{flex:1;padding:9px 4px}.heavyrow .hn{width:104px}.chip.dislike.sel{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}.req{color:#F08CA0;font-size:13px;font-weight:400}
+.miss{outline:2px solid #D94E67!important;outline-offset:3px;border-radius:12px}.missing{display:none;color:#F08CA0;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.6}.heavyrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.heavyrow .hn{width:76px;font-size:15px}.heavyrow .chip{flex:1;padding:9px 4px}.heavyrow .hn{width:104px}.chip.dislike.sel{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff;text-decoration:line-through}.taghint{color:var(--sub);font-size:13px;margin:-2px 0 10px;line-height:1.6}.req{color:#F08CA0;font-size:13px;font-weight:400}
 .retest{display:block;text-align:center;color:var(--sub);margin-top:18px;font-size:15px;background:none;border:none;width:100%}
 </style></head><body>
 <div class="wrap">
@@ -89,9 +89,13 @@ details summary::-webkit-details-marker{display:none}
 <button type="button" class="opt" data-role="switch">双向都可以 (Switch)</button>
 <button type="button" class="opt" data-role="uncertain">还不确定</button>
 </div>
-<label>偏好标签 <span class="req">（必填，至少喜欢一项或选不确定）</span></label>
-<div id="cats"></div>
+<label>感兴趣（点选）</label>
+<div class="taghint">点选的出全题；没选的先给几道试探，有倾向再加题</div>
+<div class="tags" id="catsLike"></div>
 <button type="button" class="uncertain" id="uncertainBtn">还不确定 / 帮我测测</button>
+<label>禁忌（点选不要的）</label>
+<div class="taghint">点选的完全不出题</div>
+<div class="tags" id="catsTaboo"></div>
 </div>
 <div class="missing" id="missingTip"></div>
 <button type="button" class="main" id="startBtn">开始测试</button>
@@ -271,9 +275,9 @@ function catName(c){if(c==="ntr")return S.gender==="female"?"淫妻 / 女绿":(S
 function likedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="like");}
 function dislikedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="dislike");}
 const ROLENAME={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
-const LS="preference-final-v5-tags";
+const LS="preference-final-v6-tags";
 const source_tag=new URLSearchParams(location.search).get("from")||"";
-let S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+let S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
 try{const saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved&&saved.page!=="page3")S=Object.assign(S,saved);}catch(e){}
 let locked=false,submitted=false;
 const $=id=>document.getElementById(id);
@@ -281,35 +285,63 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));S.page=id;window.scrollTo(0,0);if(id!=="page3")save();}
 function pool(){const dis=dislikedTags();return BANK.filter(q=>(q.gender==="all"||q.gender===S.gender)&&((S.role==="switch"||S.role==="uncertain"||!S.role)||q.role==="all"||q.role===S.role)&&!dis.includes(q.category)&&!(q.tags||[]).some(t=>dis.includes(t)));}
+function itemsForTag(p,t){return CATNAME[t]?p.filter(q=>q.category===t):p.filter(q=>(q.tags||[]).includes(t));}
+function probeForTag(p,t){
+ const items=itemsForTag(p,t);
+ let reps=CATNAME[t]?items.filter(q=>q.is_rep):items.filter(q=>q.intensity===2);
+ if(reps.length<2)reps=[...reps,...items.filter(q=>!reps.includes(q)).sort((a,b)=>Math.abs(a.intensity-2)-Math.abs(b.intensity-2))];
+ return reps.slice(0,2);
+}
+function coreForTag(p,t,exclude){
+ const items=itemsForTag(p,t).filter(q=>!exclude.includes(q.id));
+ const prio=[...items].sort((a,b)=>(((b.intensity===2||b.intensity===3)?1:0)-((a.intensity===2||a.intensity===3)?1:0))||a.intensity-b.intensity);
+ return prio.slice(0,6).sort((a,b)=>a.intensity-b.intensity);
+}
 function draw(){
- const p=pool();
- if(S.uncertain){let out=[];for(const[c]of CATS){if(dislikedTags().includes(c))continue;out.push(...p.filter(q=>q.category===c&&q.is_rep).slice(0,2));}return out;}
- const liked=likedTags();
- const cap=liked.length===1?20:(liked.length<=3?14:10);
- let groups=liked.map(t=>{
-   let items=CATNAME[t]?p.filter(q=>q.category===t):p.filter(q=>(q.tags||[]).includes(t));
-   if(items.length>cap){
-     const prio=[...items].sort((a,b)=>(((b.intensity===2||b.intensity===3)?1:0)-((a.intensity===2||a.intensity===3)?1:0))||a.intensity-b.intensity);
-     items=prio.slice(0,cap);
-   }
-   return items.sort((a,b)=>a.intensity-b.intensity);
- });
- let seen=new Set();groups=groups.map(g=>g.filter(q=>!seen.has(q.id)&&seen.add(q.id)));
- let total=groups.reduce((n,g)=>n+g.length,0);
- while(total>60){let gi=-1,max=0;groups.forEach((g,i)=>{if(g.length>=max){max=g.length;gi=i;}});groups[gi].pop();total--;}
- return groups.flat();
+ const p=pool();const liked=S.uncertain?[]:likedTags();const dis=dislikedTags();
+ const middle=TAGS.map(([t])=>t).filter(t=>!liked.includes(t)&&!dis.includes(t));
+ let seen=new Set();const probeMap={};let groups=[];
+ for(const t of liked){
+   const items=itemsForTag(p,t).filter(q=>!seen.has(q.id)).sort((a,b)=>a.intensity-b.intensity);
+   items.forEach(q=>seen.add(q.id));groups.push({tag:t,items,probe:false});
+ }
+ for(const t of middle){
+   const items=probeForTag(p,t).filter(q=>!seen.has(q.id));
+   items.forEach(q=>{seen.add(q.id);probeMap[q.id]=t;});
+   if(items.length)groups.push({tag:t,items,probe:true});
+ }
+ let total=groups.reduce((n,g)=>n+g.items.length,0);
+ while(total>60){
+   let gi=-1,max=0;
+   groups.forEach((g,i)=>{if(!g.probe&&g.items.length>max){max=g.items.length;gi=i;}});
+   if(gi<0)break;
+   const removed=groups[gi].items.pop();seen.delete(removed.id);total--;
+ }
+ return{questions:groups.flatMap(g=>g.items),probeMap};
+}
+function checkProbe(tag,insertAt){
+ if(!tag||(S.probeDone||[]).includes(tag))return;
+ const qids=Object.keys(S.probeMap||{}).filter(id=>S.probeMap[id]===tag);
+ if(!qids.length||!qids.every(id=>(id in S.answers)||(S.skipped||[]).includes(id)))return;
+ S.probeDone=[...(S.probeDone||[]),tag];
+ const scores=qids.filter(id=>id in S.answers).map(id=>S.answers[id]);
+ if(!scores.length)return;
+ const avg=scores.reduce((a,b)=>a+b,0)/scores.length;
+ if(avg>=2||scores.includes(3)){
+   const core=coreForTag(pool(),tag,S.questions);
+   if(core.length){S.questions.splice(insertAt,0,...core.map(q=>q.id));S.appended=[...(S.appended||[]),tag];}
+ }
 }
 function refreshStart(){
- const ready=S.nickname.trim()&&S.gender&&S.role&&(S.uncertain||likedTags().length);
  const btn=$("startBtn");
- let n=null;
- if(S.role&&(S.uncertain||likedTags().length)){n=draw().length;btn.textContent=`开始测试（约 ${n} 题）`;}
+ if(S.role){const n=draw().questions.length;btn.textContent=`开始测试（约 ${n} 题）`;}
  else btn.textContent="开始测试";
  btn.disabled=false;
 }
 function renderCats(){
- $("cats").innerHTML=TAGS.map(([t])=>{const v=(S.pref||{})[t]||"";return `<div class="heavyrow"><span class="hn">${catName(t)}</span><button type="button" class="chip ${v==="like"?"sel":""}" data-tag="${t}" data-tv="like">喜欢</button><button type="button" class="chip dislike ${v==="dislike"?"sel":""}" data-tag="${t}" data-tv="dislike">不喜欢</button></div>`;}).join("");
- $("cats").querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{S.pref=S.pref||{};const t=b.dataset.tag,v=b.dataset.tv;if(S.pref[t]===v)delete S.pref[t];else{S.pref[t]=v;if(v==="like")S.uncertain=false;}renderCats();refreshStart();save();});
+ const render=(elId,val)=>{const el=$(elId);el.innerHTML=TAGS.map(([t])=>`<button type="button" class="chip ${val==="dislike"?"dislike ":""}${(S.pref||{})[t]===val?"sel":""}" data-tag="${t}" data-tv="${val}">${catName(t)}</button>`).join("");
+  el.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{S.pref=S.pref||{};const t=b.dataset.tag,v=b.dataset.tv;if(S.pref[t]===v)delete S.pref[t];else{S.pref[t]=v;if(v==="like")S.uncertain=false;}renderCats();refreshStart();save();});};
+ render("catsLike","like");render("catsTaboo","dislike");
  $("uncertainBtn").classList.toggle("sel",S.uncertain);
 }
 function syncPage1(){
@@ -328,12 +360,11 @@ $("startBtn").onclick=()=>{
  if(!S.nickname.trim()){miss.push("昵称");targets.push($("nickname"));}
  if(!S.gender){miss.push("性别");targets.push($("genderGrid"));}
  if(!S.role){miss.push("角色倾向");targets.push($("roleGrid"));}
- if(!S.uncertain&&!likedTags().length){miss.push("偏好标签（至少喜欢一项或选不确定）");targets.push($("cats"));}
  document.querySelectorAll(".miss").forEach(e=>e.classList.remove("miss"));
  const tip=$("missingTip");
  if(miss.length){tip.textContent="还缺必填："+miss.join("、")+"，填完再开始";tip.style.display="block";targets.forEach(e=>e.classList.add("miss"));targets[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
  tip.style.display="none";
- S.questions=draw().map(q=>q.id);const first=S.questions.findIndex(id=>!(id in S.answers)&&!(S.skipped||[]).includes(id));S.idx=first<0?S.questions.length:first;save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else{renderQ();show("page2");}};
+ const drawn=draw();S.questions=drawn.questions.map(q=>q.id);S.probeMap=drawn.probeMap;S.probeDone=[];S.appended=[];[...new Set(Object.values(S.probeMap))].forEach(t=>checkProbe(t,S.questions.length));const first=S.questions.findIndex(id=>!(id in S.answers)&&!(S.skipped||[]).includes(id));S.idx=first<0?S.questions.length:first;save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else{renderQ();show("page2");}};
 function curQ(){return BANK.find(q=>q.id===S.questions[S.idx]);}
 function renderQ(){
  const q=curQ();if(!q){renderSupp();show("pageSupp");return;}
@@ -345,11 +376,11 @@ function renderQ(){
 }
 $("prevBtn").onclick=()=>{if(S.idx>0){S.idx--;save();renderQ();}};
 $("homeBtn").onclick=()=>{syncPage1();show("page1");};
-$("skipBtn").onclick=()=>{if(locked)return;const q=curQ();if(!q)return;delete S.answers[q.id];if(!(S.skipped||[]).includes(q.id))S.skipped=[...(S.skipped||[]),q.id];S.idx++;save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else renderQ();};
+$("skipBtn").onclick=()=>{if(locked)return;const q=curQ();if(!q)return;delete S.answers[q.id];if(!(S.skipped||[]).includes(q.id))S.skipped=[...(S.skipped||[]),q.id];S.idx++;checkProbe((S.probeMap||{})[q.id],S.idx);save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else renderQ();};
 document.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{
  if(locked)return;locked=true;b.classList.add("sel");
  const q=curQ();S.answers[q.id]=Number(b.dataset.score);S.skipped=(S.skipped||[]).filter(x=>x!==q.id);save();
- setTimeout(()=>{locked=false;S.idx++;save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else renderQ();},250);
+ setTimeout(()=>{locked=false;S.idx++;checkProbe((S.probeMap||{})[q.id],S.idx);save();if(S.idx>=S.questions.length){renderSupp();show("pageSupp");}else renderQ();},250);
 });
 function renderSupp(){
  const opts=["0","1-2","3-5","6-10","10+"];
@@ -399,7 +430,7 @@ $("genBtn").onclick=()=>{
  const grouped={score_3:[],score_2:[],score_1:[],score_0:[]};const picks={};
  S.questions.forEach((id,i)=>{if(!(id in S.answers))return;const q=BANK.find(x=>x.id===id);const sc=S.answers[id];grouped["score_"+sc].push(q.text);picks[i]={3:"SSS",2:"S",1:"T",0:"N"}[sc];});
  const spec={timestamp:new Date().toISOString(),source_tag,
-  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:S.uncertain?"uncertain":"specific",selected_categories:likedTags(),disliked_categories:dislikedTags(),tag_preferences:S.pref||{}},
+  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:(S.uncertain||!likedTags().length)?"uncertain":"specific",selected_categories:likedTags(),interested_categories:likedTags(),disliked_categories:dislikedTags(),taboo_categories:dislikedTags(),probe_appended:S.appended||[],tag_preferences:S.pref||{}},
   summary:{title:attrTitle(a),pairing:pairing(a),percentages:Object.fromEntries(a.pctAll.map(x=>[x.cat,x.pct])),primary_tendencies:a.primary,potential_tendencies:a.potential,conclusion_label:a.conclusion},
   answers_grouped:grouped,fallback:{extra_tags:S.extraTags,most_wanted_try:S.mostWanted}};
  const payload={...spec,adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",picks,verdict:verdictSentence(a),
@@ -461,7 +492,7 @@ $("saveImg").onclick=async()=>{
 };
 $("retest").onclick=()=>{
  try{localStorage.removeItem(LS);}catch(e){}
- S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+ S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
  submitted=false;$("genBtn").disabled=false;syncPage1();show("page1");
 };
 syncPage1();
