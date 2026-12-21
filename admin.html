@@ -3,31 +3,183 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>偏好表提交后台</title>
 <style>
-:root{--bg:#121216;--card:#1C1C22;--accent:#D94E67;--text:#F5F5F7;--sub:#9A9AA6;--line:rgba(255,255,255,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-.wrap{max-width:640px;margin:0 auto;padding:22px 16px 48px;min-height:100dvh}
-h2{margin:0 0 6px;font-size:22px}.sub{color:var(--sub);font-size:14px}
-.row{display:flex;gap:8px;margin:16px 0}
-input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
+:root{--bg:#121216;--card:#1C1C22;--card2:#23232C;--accent:#D94E67;--accent2:#F08CA0;--gold:#D8B36A;--text:#F5F5F7;--sub:#9A9AA6;--line:rgba(255,255,255,.08);--green:#7FD6A4;--red:#FF8FA3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -120px,rgba(217,78,103,.16),transparent 60%),var(--bg);color:var(--text);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:26px 16px 56px;min-height:100dvh}
+h1{margin:0;font-size:24px;letter-spacing:.04em}h1 .dot{color:var(--accent)}
+.sub{color:var(--sub);font-size:13px;margin:4px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:16px;outline:none}
 input:focus{border-color:var(--accent)}
-button{padding:13px 20px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:16px;cursor:pointer;white-space:nowrap}
-button:active{opacity:.8}button:disabled{opacity:.5}
-.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
-pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.04);padding:10px;border-radius:10px;font-size:14px;margin:10px 0}
-details summary{color:var(--sub);cursor:pointer;font-size:14px}
-.del{background:transparent;color:var(--accent);border-color:var(--accent);padding:9px 16px;font-size:14px;margin-top:10px}
-.err{color:#ff8fa3}.ok{color:#8fd6a4}
+button{padding:13px 20px;border-radius:12px;border:1px solid var(--accent);background:linear-gradient(135deg,var(--accent),#B93A52);color:#fff;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+button:active{opacity:.85}button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0 4px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{color:var(--sub);font-size:12px}
+.search{margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.head{display:flex;align-items:flex-start;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#7A2E4D)}
+.avatar.f{background:linear-gradient(135deg,#E88BB0,#9B3A63)}.avatar.m{background:linear-gradient(135deg,#5B7FB8,#33456B)}
+.who{flex:1;min-width:0}.name{font-size:19px;font-weight:700;word-break:break-all}
+.meta{color:var(--sub);font-size:13px;margin-top:1px}
+.idtag{color:var(--sub);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;flex:none}
+.titleline{margin:14px 0 2px;font-size:17px;font-weight:700;color:var(--accent2)}
+.verdict{color:#E8D9DE;font-size:14px;line-height:1.75}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.kv div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;word-break:break-all}
+.kv span{display:block;color:var(--sub);font-size:11px;letter-spacing:.08em}
+h3{margin:18px 0 8px;font-size:14px;letter-spacing:.06em;color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:13px;border-radius:99px;padding:4px 12px;border:1px solid var(--line);color:var(--sub)}
+.tag.like{border-color:rgba(217,78,103,.65);color:#FFC2CE;background:rgba(217,78,103,.14)}
+.tag.taboo{border-color:rgba(255,255,255,.16);color:#8A8A96;text-decoration:line-through}
+.pctrow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.pn{width:92px;flex:none}.pv{width:42px;text-align:right;color:var(--sub);flex:none}
+.pctbar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.pctbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+ul{margin:6px 0;padding-left:20px;font-size:14px}li{margin:4px 0}
+.empty{color:var(--sub);font-size:14px}
+details{margin-top:10px}details summary{cursor:pointer;font-size:14px;color:var(--sub);list-style:none}
+details summary::-webkit-details-marker{display:none}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:12px;border-radius:12px;font-size:13px}
+.note{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.del{background:transparent;color:var(--red);border-color:rgba(255,143,163,.5);padding:9px 16px;font-size:13px}
+.err{color:var(--red)}.ok{color:var(--green)}
+@media(max-width:520px){.kv{grid-template-columns:1fr}.pn{width:78px}}
 </style></head><body><div class="wrap">
-<h2>偏好表提交后台</h2>
+<h1>偏好表提交后台<span class="dot">.</span></h1>
 <p class="sub">输入你设的 ADMIN_TOKEN，点查看提交。密钥只存在这个标签页，关掉就没。</p>
+<div class="panel">
 <div class="row"><input id="tok" type="password" placeholder="ADMIN_TOKEN" autocomplete="off"><button id="load">查看提交</button></div>
+<div class="stats">
+<div class="stat"><b id="stTotal">–</b><span>总提交</span></div>
+<div class="stat"><b id="stToday">–</b><span>今日提交</span></div>
+<div class="stat"><b id="stShow">–</b><span>当前显示</span></div>
+</div>
+<div class="search"><input id="q" type="search" placeholder="搜索昵称 / 来源 / 城市 / 联系方式" autocomplete="off"></div>
+</div>
 <div id="out"></div>
 </div>
 <script>
 const API="https://preference-submit.877579658.workers.dev";
-const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const out=document.getElementById("out"),btn=document.getElementById("load"),tokEl=document.getElementById("tok");
+const CAT={exhibition:"露出",ntr1:"绿帽 / 淫妻",ntr2:"淫夫 / 女绿",group:"多人",pain:"痛感 / 惩罚",bondage:"束缚 / 控制",humiliation:"羞辱 / 调教",roleplay:"装扮 / 角色",toys:"道具 / 玩具",blood:"血腥",scat:"黄金",golden:"圣水",fluids:"体液"};
+const ROLE={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const out=document.getElementById("out"),btn=document.getElementById("load"),tokEl=document.getElementById("tok"),qEl=document.getElementById("q");
+let ITEMS=[];
 try{tokEl.value=sessionStorage.getItem("tok")||"";}catch(e){}
+function parseSpec(it){
+  const t=it.resultText||"";
+  const i=t.indexOf("{");
+  if(i>=0){try{return JSON.parse(t.slice(i));}catch(e){}}
+  return null;
+}
+function fmtTime(s){
+  if(!s)return "";
+  const d=new Date(s);if(isNaN(d))return s;
+  const p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function isToday(s){
+  const d=new Date(s||"");if(isNaN(d))return false;
+  const n=new Date();
+  return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
+}
+function tagHtml(list,cls){
+  if(!list||!list.length)return '<span class="empty">无</span>';
+  return list.map(c=>'<span class="tag '+cls+'">'+esc(CAT[c]||c)+"</span>").join("");
+}
+function listHtml(items){
+  return items&&items.length?"<ul>"+items.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>":'<div class="empty">无</div>';
+}
+function cardHtml(it){
+  const spec=parseSpec(it);
+  const p=(spec&&spec.profile)||it.profile||{};
+  const sum=(spec&&spec.summary)||it.summary||{};
+  const fb=(spec&&spec.fallback)||{};
+  const g=it.gender==="f"||p.gender==="female"?"f":(it.gender==="m"||p.gender==="male"?"m":"");
+  const nickname=p.nickname||it.nickname||"未填昵称";
+  const contact=p.contact||it.contact||"";
+  const source=(spec&&spec.source_tag)||it.source_tag||"";
+  const time=it.created_at||(spec&&spec.timestamp)||it.timestamp||"";
+  const interested=p.interested_categories||p.selected_categories||[];
+  const taboo=p.taboo_categories||p.disliked_categories||[];
+  const pct=sum.percentages||{};
+  const pctRows=Object.entries(pct).sort((a,b)=>(b[1]??-1)-(a[1]??-1)).map(([c,v])=>
+    '<div class="pctrow"><span class="pn">'+esc(CAT[c]||c)+'</span><span class="pctbar"><i style="width:'+(v==null?0:Math.max(0,Math.min(100,v)))+'%"></i></span><span class="pv">'+(v==null?"未测":v+"%")+"</span></div>").join("");
+  const ag=(spec&&spec.answers_grouped)||{};
+  const extra=[...(fb.extra_tags||[]),fb.most_wanted_try].filter(Boolean);
+  const kv=[
+    ["性别",g==="f"?"女":g==="m"?"男":"未填"],
+    ["城市",p.city||"未填"],
+    ["联系方式",contact||"未填"],
+    ["角色",ROLE[p.role]||p.role||"未填"],
+    ["来源",source||"无"],
+    ["提交时间",fmtTime(time)||"未知"],
+    ["经历过几个人",p.partner_count||p.partnerCount||"未填"],
+    ["路径",p.path_type==="uncertain"?"不确定测测":p.path_type==="specific"?"明确选择":"未记录"],
+  ].map(([k,v])=>"<div><span>"+k+"</span>"+esc(v)+"</div>").join("");
+  let body="";
+  if(spec){
+    body=
+    (sum.title?'<div class="titleline">'+esc(sum.title)+"</div>":"")+
+    (it.verdict?'<div class="verdict">'+esc(it.verdict)+"</div>":"")+
+    (sum.conclusion_label?'<div class="verdict">判定：'+esc(sum.conclusion_label)+
+      (sum.primary_tendencies&&sum.primary_tendencies.length?" · 主偏向："+esc(sum.primary_tendencies.join("、")):"")+
+      (sum.potential_tendencies&&sum.potential_tendencies.length?" · 潜在可开发："+esc(sum.potential_tendencies.join("、")):"")+"</div>":"")+
+    (sum.pairing?'<div class="verdict">适合配对：'+esc(sum.pairing)+"</div>":"")+
+    '<div class="kv">'+kv+"</div>"+
+    "<h3>感兴趣</h3><div class=\"tags\">"+tagHtml(interested,"like")+"</div>"+
+    "<h3>禁忌</h3><div class=\"tags\">"+tagHtml(taboo,"taboo")+"</div>"+
+    (pctRows?"<h3>属性百分比</h3>"+pctRows:"")+
+    "<h3>🔥 核心偏好（"+(ag.score_3||[]).length+"）</h3>"+listHtml(ag.score_3)+
+    "<h3>✨ 明确喜欢（"+(ag.score_2||[]).length+"）</h3>"+listHtml(ag.score_2)+
+    "<h3>🌱 可开发 / 看氛围（"+(ag.score_1||[]).length+"）</h3>"+listHtml(ag.score_1)+
+    "<details><summary>🚫 绝对雷区（"+(ag.score_0||[]).length+"）点开看</summary>"+listHtml(ag.score_0)+"</details>"+
+    (extra.length?"<h3>💡 额外想试的</h3>"+listHtml(extra):"")+
+    (p.most_exciting_exp||p.mostExciting?"<h3>最刺激的经历</h3><div class=\"note\">"+esc(p.most_exciting_exp||p.mostExciting)+"</div>":"")+
+    (fb.most_wanted_try?"<h3>最想尝试的</h3><div class=\"note\">"+esc(fb.most_wanted_try)+"</div>":"");
+  }else{
+    body='<div class="kv">'+kv+"</div>"+
+    (it.verdict?'<div class="verdict">'+esc(it.verdict)+"</div>":"")+
+    "<h3>完整结果原文</h3><pre>"+esc(it.resultText||JSON.stringify(it,null,2))+"</pre>";
+  }
+  return '<div class="card"><div class="head">'+
+    '<div class="avatar '+g+'">'+esc(String(nickname).slice(0,1))+"</div>"+
+    '<div class="who"><div class="name">'+esc(nickname)+'</div><div class="meta">'+
+    esc([g==="f"?"女":g==="m"?"男":"",p.city,ROLE[p.role]||p.role,source?"来源 "+source:""].filter(Boolean).join(" · "))+
+    '</div></div><span class="idtag">#'+it.id+"</span></div>"+
+    body+
+    '<div class="foot"><span class="sub">'+esc(fmtTime(time))+'</span><button class="del" data-del="'+it.id+'">删除这条</button></div></div>';
+}
+function render(){
+  const q=qEl.value.trim().toLowerCase();
+  const list=ITEMS.filter(it=>{
+    if(!q)return true;
+    const spec=parseSpec(it);const p=(spec&&spec.profile)||it.profile||{};
+    const hay=[p.nickname,it.nickname,(spec&&spec.source_tag)||it.source_tag,p.city,p.contact,it.contact].filter(Boolean).join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  document.getElementById("stTotal").textContent=ITEMS.length;
+  document.getElementById("stToday").textContent=ITEMS.filter(it=>isToday(it.created_at||it.timestamp)).length;
+  document.getElementById("stShow").textContent=list.length;
+  if(!ITEMS.length){out.innerHTML="<p>还没有提交。填完生成结果才会进后台。</p>";return;}
+  if(!list.length){out.innerHTML="<p>没有搜到，换个昵称或来源试试。</p>";return;}
+  out.innerHTML=list.map(cardHtml).join("");
+  out.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("删掉 #"+b.dataset.del+"？删了恢复不了"))return;
+    b.disabled=true;
+    try{
+      const r=await fetch(API+"/api/item/"+b.dataset.del,{method:"DELETE",headers:{Authorization:"Bearer "+tokEl.value.trim()}});
+      const d=await r.json().catch(()=>({}));
+      if(!d.ok){alert("删除失败："+(d.error||r.status));b.disabled=false;return;}
+      load();
+    }catch(e){alert("删除失败："+(e&&e.message?e.message:e));b.disabled=false;}
+  });
+}
 async function load(){
   const tok=tokEl.value.trim();
   if(!tok){out.innerHTML='<p class="err">先输入密钥</p>';tokEl.focus();return;}
@@ -37,40 +189,13 @@ async function load(){
     const r=await fetch(API+"/api/list",{headers:{Authorization:"Bearer "+tok}});
     const d=await r.json().catch(()=>({ok:false,error:"后台返回不是JSON，状态码 "+r.status}));
     if(!d.ok){out.innerHTML='<p class="err">'+esc(d.error||("读取失败，状态码 "+r.status))+"</p>";return;}
-    if(!d.items||!d.items.length){out.innerHTML="<p>还没有提交。填完生成结果才会进后台。</p>";return;}
-    out.innerHTML='<p class="ok">共 '+d.items.length+' 条</p>'+d.items.map(it=>{
-      const p=it.profile||{};
-      const lines=[
-        "性别："+(it.gender==="f"?"女":it.gender==="m"?"男":(p.gender||"")),
-        (p.nickname||it.nickname)&&"昵称："+(p.nickname||it.nickname),
-        (p.contact||it.contact)&&"联系方式："+(p.contact||it.contact),
-        p.city&&"城市："+p.city,
-        p.role&&"角色："+p.role,
-        p.partner_count&&"经历过几个人："+p.partner_count,
-        p.most_exciting_exp&&"最刺激经历："+p.most_exciting_exp,
-        it.source_tag&&"来源："+it.source_tag,
-        it.summary&&it.summary.conclusion_label&&"判定："+it.summary.conclusion_label,
-        it.summary&&it.summary.primary_tendencies&&it.summary.primary_tendencies.length&&"主偏向："+it.summary.primary_tendencies.join("、"),
-      ].filter(Boolean).join("\n");
-      return '<div class="card"><b>#'+it.id+'</b> <span class="sub">'+esc(it.created_at||it.timestamp||"")+"</span>"+
-        "<pre>"+esc(lines)+"</pre>"+
-        "<details><summary>完整结果</summary><pre>"+esc(it.resultText||JSON.stringify(it,null,2))+"</pre></details>"+
-        '<button class="del" data-del="'+it.id+'">删除这条</button></div>';
-    }).join("");
-    out.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
-      if(!confirm("删掉 #"+b.dataset.del+"？删了恢复不了"))return;
-      b.disabled=true;
-      try{
-        const r=await fetch(API+"/api/item/"+b.dataset.del,{method:"DELETE",headers:{Authorization:"Bearer "+tok}});
-        const d=await r.json().catch(()=>({}));
-        if(!d.ok){alert("删除失败："+(d.error||r.status));b.disabled=false;return;}
-        load();
-      }catch(e){alert("删除失败："+(e&&e.message?e.message:e));b.disabled=false;}
-    });
+    ITEMS=d.items||[];
+    render();
   }catch(e){
     out.innerHTML='<p class="err">读取失败：'+esc(e&&e.message?e.message:e)+"。检查网络再点查看提交。</p>";
   }finally{btn.disabled=false;}
 }
 btn.onclick=load;
 tokEl.addEventListener("keydown",e=>{if(e.key==="Enter")load();});
+qEl.addEventListener("input",()=>{if(ITEMS.length)render();});
 </script></body></html>
