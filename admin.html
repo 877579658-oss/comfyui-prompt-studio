@@ -45,6 +45,17 @@ details{margin-top:10px}details summary{cursor:pointer;font-size:14px;color:var(
 details summary::-webkit-details-marker{display:none}
 pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:12px;border-radius:12px;font-size:13px}
 .note{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.card{padding:0;overflow:hidden}.head{padding:16px 18px;cursor:pointer;align-items:center}.head:hover{background:rgba(255,255,255,.03)}
+.pill{font-size:12px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.pill.f{color:#FFC2CE;border-color:rgba(232,139,176,.55);background:rgba(232,139,176,.12)}
+.pill.m{color:#B9D2F5;border-color:rgba(91,127,184,.55);background:rgba(91,127,184,.14)}
+.pill.role{color:var(--gold);border-color:rgba(216,179,106,.5);background:rgba(216,179,106,.1)}
+.unread{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(217,78,103,.18);flex:none}
+.chev{color:var(--sub);transition:transform .25s;flex:none}.card.open .chev{transform:rotate(180deg)}
+.detail{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}.card.open .detail{display:block}
+.grouphead{display:flex;align-items:center;gap:10px;margin:22px 2px 4px;color:var(--sub);font-size:13px;letter-spacing:.06em}
+.grouphead:before,.grouphead:after{content:"";height:1px;background:var(--line);flex:1}
+.copybtn{background:transparent;color:var(--accent2);border-color:rgba(217,78,103,.55);padding:9px 14px;font-size:13px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
 .del{background:transparent;color:var(--red);border-color:rgba(255,143,163,.5);padding:9px 16px;font-size:13px}
 .err{color:var(--red)}.ok{color:var(--green)}
@@ -67,6 +78,10 @@ pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border
 const API="https://preference-submit.877579658.workers.dev";
 const CAT={exhibition:"露出",ntr1:"绿帽 / 淫妻",ntr2:"淫夫 / 女绿",group:"多人",pain:"痛感 / 惩罚",bondage:"束缚 / 控制",humiliation:"羞辱 / 调教",roleplay:"装扮 / 角色",toys:"道具 / 玩具",blood:"血腥",scat:"黄金",golden:"圣水",fluids:"体液"};
 const ROLE={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
+const ROLE_SHORT={dom:"主导",sub:"服从",switch:"Switch",uncertain:"不确定"};
+const READ_KEY="pref-admin-read-ids";
+function readIds(){try{return new Set(JSON.parse(localStorage.getItem(READ_KEY)||"[]"));}catch(e){return new Set();}}
+function markRead(id){const r=readIds();r.add(id);try{localStorage.setItem(READ_KEY,JSON.stringify([...r]));}catch(e){}}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const out=document.getElementById("out"),btn=document.getElementById("load"),tokEl=document.getElementById("tok"),qEl=document.getElementById("q");
 let ITEMS=[];
@@ -147,13 +162,18 @@ function cardHtml(it){
     (it.verdict?'<div class="verdict">'+esc(it.verdict)+"</div>":"")+
     "<h3>完整结果原文</h3><pre>"+esc(it.resultText||JSON.stringify(it,null,2))+"</pre>";
   }
-  return '<div class="card"><div class="head">'+
+  const unread=!readIds().has(it.id);
+  return '<div class="card" data-card="'+it.id+'"><div class="head" data-toggle="'+it.id+'">'+
     '<div class="avatar '+g+'">'+esc(String(nickname).slice(0,1))+"</div>"+
-    '<div class="who"><div class="name">'+esc(nickname)+'</div><div class="meta">'+
-    esc([g==="f"?"女":g==="m"?"男":"",p.city,ROLE[p.role]||p.role,source?"来源 "+source:""].filter(Boolean).join(" · "))+
-    '</div></div><span class="idtag">#'+it.id+"</span></div>"+
-    body+
-    '<div class="foot"><span class="sub">'+esc(fmtTime(time))+'</span><button class="del" data-del="'+it.id+'">删除这条</button></div></div>';
+    '<div class="who"><div class="name">'+esc(nickname)+'</div><div class="meta">'+esc(fmtTime(time))+'</div></div>'+
+    (unread?'<span class="unread" title="未读"></span>':"")+
+    (g?'<span class="pill '+g+'">'+(g==="f"?"女":"男")+"</span>":"")+
+    '<span class="pill role">'+esc(ROLE_SHORT[p.role]||p.role||"未填")+"</span>"+
+    '<span class="chev">▾</span></div>'+
+    '<div class="detail">'+body+
+    '<div class="foot"><span class="sub">#'+it.id+" · "+esc(fmtTime(time))+'</span><span>'+
+    (contact?'<button class="copybtn" data-copy="'+esc(contact)+'">复制联系方式</button> ':"")+
+    '<button class="del" data-del="'+it.id+'">删除这条</button></span></div></div></div>';
 }
 function render(){
   const q=qEl.value.trim().toLowerCase();
@@ -168,7 +188,11 @@ function render(){
   document.getElementById("stShow").textContent=list.length;
   if(!ITEMS.length){out.innerHTML="<p>还没有提交。填完生成结果才会进后台。</p>";return;}
   if(!list.length){out.innerHTML="<p>没有搜到，换个昵称或来源试试。</p>";return;}
-  out.innerHTML=list.map(cardHtml).join("");
+  const groups=new Map();
+  list.forEach(it=>{const spec=parseSpec(it);const src=(spec&&spec.source_tag)||it.source_tag||"无来源";if(!groups.has(src))groups.set(src,[]);groups.get(src).push(it);});
+  out.innerHTML=[...groups.entries()].map(([src,items])=>'<div class="grouphead">来源 '+esc(src)+" · "+items.length+" 条</div>"+items.map(cardHtml).join("")).join("");
+  out.querySelectorAll("[data-toggle]").forEach(h=>h.onclick=()=>{const card=h.closest(".card");card.classList.toggle("open");if(card.classList.contains("open")){markRead(Number(h.dataset.toggle));const dot=card.querySelector(".unread");if(dot)dot.remove();}});
+  out.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制";}catch(err){prompt("复制联系方式",b.dataset.copy);}setTimeout(()=>b.textContent="复制联系方式",1600);});
   out.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
     if(!confirm("删掉 #"+b.dataset.del+"？删了恢复不了"))return;
     b.disabled=true;
