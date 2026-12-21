@@ -15,7 +15,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 textarea{min-height:74px;resize:vertical}
 .gender{display:flex;gap:12px}.gender button{flex:1;padding:16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
 .gender button.sel{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;border-color:transparent}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:18px}.chk input{width:auto;margin-top:4px}
+.note{font-size:13px;color:var(--mut);margin-top:18px;line-height:1.6}
 .big{width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;font-size:17px;letter-spacing:.25em;cursor:pointer;margin-top:20px;box-shadow:0 10px 24px rgba(110,20,35,.25)}
 .ghost{width:100%;padding:13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mut);cursor:pointer;margin-top:10px}
 .bar{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:12px 2px;z-index:5}
@@ -50,7 +50,7 @@ h2{font-family:"Songti SC","SimSun",serif;letter-spacing:.2em;color:var(--wine)}
 <label>最刺激的一次经历</label><textarea id="mostExciting" placeholder="直白写"></textarea>
 <label>最大幻想</label><textarea id="biggestFantasy" placeholder="最想被怎么操 / 怎么操别人"></textarea>
 <label>有什么话想对看的人说</label><textarea id="message"></textarea>
-<label class="chk"><input type="checkbox" id="pConsent"><span>同意把填写内容保存给发链接的人看。</span></label>
+<p class="note">生成结果即同意把填写内容保存给发链接的人看。</p>
 <button class="big" id="toQuiz">开始做题</button>
 </div></section>
 
@@ -137,7 +137,6 @@ function result(){
  return{verdict:verdict,text:text};
 }
 function autoSubmit(r){
- if(!$("pConsent").checked)return;
  var payload={adultConfirmed:true,consent:true,gender:state.gender,picks:state.picks,
   profile:{nickname:state.profile.nickname||"",contact:state.profile.contact||"",city:state.profile.city||"",
    firstTime:state.profile.firstTime||"",partnerCount:state.profile.partnerCount||"",
