@@ -428,12 +428,13 @@ $("genBtn").onclick=()=>{
  if(submitted)return;submitted=true;$("genBtn").disabled=true;
  const a=analyze();
  const grouped={score_3:[],score_2:[],score_1:[],score_0:[]};const picks={};
- S.questions.forEach((id,i)=>{if(!(id in S.answers))return;const q=BANK.find(x=>x.id===id);const sc=S.answers[id];grouped["score_"+sc].push(q.text);picks[i]={3:"SSS",2:"S",1:"T",0:"N"}[sc];});
+ S.questions.forEach((id,i)=>{if(!(id in S.answers)){picks[i]="W";return;}const q=BANK.find(x=>x.id===id);const sc=S.answers[id];grouped["score_"+sc].push(q.text);picks[i]={3:"SSS",2:"S",1:"T",0:"N"}[sc];});
+ if(!Object.keys(picks).length)picks[0]="W";
  const spec={timestamp:new Date().toISOString(),source_tag,
   profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:(S.uncertain||!likedTags().length)?"uncertain":"specific",selected_categories:likedTags(),interested_categories:likedTags(),disliked_categories:dislikedTags(),taboo_categories:dislikedTags(),probe_appended:S.appended||[],tag_preferences:S.pref||{}},
   summary:{title:attrTitle(a),pairing:pairing(a),percentages:Object.fromEntries(a.pctAll.map(x=>[x.cat,x.pct])),primary_tendencies:a.primary,potential_tendencies:a.potential,conclusion_label:a.conclusion},
   answers_grouped:grouped,fallback:{extra_tags:S.extraTags,most_wanted_try:S.mostWanted}};
- const payload={...spec,adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",picks,verdict:verdictSentence(a),
+ const payload={...spec,adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",nickname:S.nickname,contact:S.contact,picks,verdict:verdictSentence(a),
   profile:{...spec.profile,partnerCount:S.partner,mostExciting:S.mostExciting,biggestFantasy:S.mostWanted},
   resultText:`来源 source_tag: ${source_tag||"(无)"}\n`+JSON.stringify(spec,null,2)};
  $("overlay").classList.add("on");
