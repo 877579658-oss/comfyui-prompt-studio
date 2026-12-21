@@ -67,7 +67,7 @@ details summary::-webkit-details-marker{display:none}
 .qrbox img{width:132px;height:132px;background:#fff;padding:8px;border-radius:12px}
 .qrbox p{color:var(--sub);font-size:13px;letter-spacing:.15em;margin:10px 0 0}
 .pctrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.pctrow .pn{width:86px;color:var(--text)}.pctbar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}.pctbar i{display:block;height:100%;background:linear-gradient(90deg,#D94E67,#F08CA0)}.pctrow .pv{width:44px;text-align:right;color:var(--sub)}
-.miss{outline:2px solid #D94E67!important;outline-offset:3px;border-radius:12px}.missing{display:none;color:#F08CA0;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.6}.heavyrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.heavyrow .hn{width:76px;font-size:15px}.heavyrow .chip{flex:1;padding:9px 4px}.req{color:#F08CA0;font-size:13px;font-weight:400}
+.miss{outline:2px solid #D94E67!important;outline-offset:3px;border-radius:12px}.missing{display:none;color:#F08CA0;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.6}.heavyrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.heavyrow .hn{width:76px;font-size:15px}.heavyrow .chip{flex:1;padding:9px 4px}.heavyrow .hn{width:104px}.chip.dislike.sel{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}.req{color:#F08CA0;font-size:13px;font-weight:400}
 .retest{display:block;text-align:center;color:var(--sub);margin-top:18px;font-size:15px;background:none;border:none;width:100%}
 </style></head><body>
 <div class="wrap">
@@ -89,11 +89,9 @@ details summary::-webkit-details-marker{display:none}
 <button type="button" class="opt" data-role="switch">双向都可以 (Switch)</button>
 <button type="button" class="opt" data-role="uncertain">还不确定</button>
 </div>
-<label>感兴趣的方向 <span class="req">（必填）</span></label>
-<div class="grid4" id="cats"></div>
+<label>偏好标签 <span class="req">（必填，至少喜欢一项或选不确定）</span></label>
+<div id="cats"></div>
 <button type="button" class="uncertain" id="uncertainBtn">还不确定 / 帮我测测</button>
-<label>重口标签（喜欢就多出这类题，不要就不出）</label>
-<div id="heavyTags"></div>
 </div>
 <div class="missing" id="missingTip"></div>
 <button type="button" class="main" id="startBtn">开始测试</button>
@@ -266,52 +264,52 @@ const BANK=[
 ];
 const CATS=[["exhibition","露出"],["ntr","绿帽 / NTR"],["group","多人"],["pain","痛感 / 惩罚"],["bondage","束缚 / 控制"],["humiliation","羞辱 / 调教"],["roleplay","装扮 / 角色"],["toys","道具 / 玩具"]];
 const CATNAME=Object.fromEntries(CATS);
-const HEAVY=[["blood","血腥"],["golden","黄金圣水"],["fluids","体液"],["public","公开"],["group","多人"],["pain","疼痛"]];
-const HEAVYNAME=Object.fromEntries(HEAVY);
-function catName(c){if(c==="ntr")return S.gender==="female"?"淫妻 / 女绿":(S.gender==="male"?"绿帽 / 淫夫":"绿帽 / NTR");return CATNAME[c];}
+const HEAVY=[["blood","血腥"],["golden","黄金圣水"],["fluids","体液"]];
+const TAGS=[...CATS,...HEAVY];
+const TAGNAME=Object.fromEntries(TAGS);
+function catName(c){if(c==="ntr")return S.gender==="female"?"淫妻 / 女绿":(S.gender==="male"?"绿帽 / 淫夫":"绿帽 / NTR");return TAGNAME[c]||c;}
+function likedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="like");}
+function dislikedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="dislike");}
 const ROLENAME={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
-const LS="preference-final-v4-heavy";
+const LS="preference-final-v5-tags";
 const source_tag=new URLSearchParams(location.search).get("from")||"";
-let S={page:"page1",nickname:"",gender:"",city:"",role:"",cats:[],uncertain:false,heavy:{},questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+let S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
 try{const saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved&&saved.page!=="page3")S=Object.assign(S,saved);}catch(e){}
 let locked=false,submitted=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));S.page=id;window.scrollTo(0,0);if(id!=="page3")save();}
-function pool(){return BANK.filter(q=>(q.gender==="all"||q.gender===S.gender)&&((S.role==="switch"||S.role==="uncertain"||!S.role)||q.role==="all"||q.role===S.role)&&!(q.tags||[]).some(t=>(S.heavy||{})[t]==="no"));}
+function pool(){const dis=dislikedTags();return BANK.filter(q=>(q.gender==="all"||q.gender===S.gender)&&((S.role==="switch"||S.role==="uncertain"||!S.role)||q.role==="all"||q.role===S.role)&&!dis.includes(q.category)&&!(q.tags||[]).some(t=>dis.includes(t)));}
 function draw(){
  const p=pool();
- const liked=HEAVY.map(([t])=>t).filter(t=>(S.heavy||{})[t]==="like");
- const addLiked=out=>{for(const t of liked){const extra=p.filter(q=>(q.tags||[]).includes(t)&&!out.includes(q)).sort((a,b)=>a.intensity-b.intensity).slice(0,4);out.push(...extra);}return out.slice(0,60);};
- if(S.uncertain){let out=[];for(const[c]of CATS)out.push(...p.filter(q=>q.category===c&&q.is_rep).slice(0,2));return addLiked(out);}
- const cats=S.cats;
- const cap=cats.length===1?20:(cats.length<=3?14:10);
- let groups=cats.map(c=>{
-   let items=p.filter(q=>q.category===c);
+ if(S.uncertain){let out=[];for(const[c]of CATS){if(dislikedTags().includes(c))continue;out.push(...p.filter(q=>q.category===c&&q.is_rep).slice(0,2));}return out;}
+ const liked=likedTags();
+ const cap=liked.length===1?20:(liked.length<=3?14:10);
+ let groups=liked.map(t=>{
+   let items=CATNAME[t]?p.filter(q=>q.category===t):p.filter(q=>(q.tags||[]).includes(t));
    if(items.length>cap){
      const prio=[...items].sort((a,b)=>(((b.intensity===2||b.intensity===3)?1:0)-((a.intensity===2||a.intensity===3)?1:0))||a.intensity-b.intensity);
      items=prio.slice(0,cap);
    }
    return items.sort((a,b)=>a.intensity-b.intensity);
  });
+ let seen=new Set();groups=groups.map(g=>g.filter(q=>!seen.has(q.id)&&seen.add(q.id)));
  let total=groups.reduce((n,g)=>n+g.length,0);
  while(total>60){let gi=-1,max=0;groups.forEach((g,i)=>{if(g.length>=max){max=g.length;gi=i;}});groups[gi].pop();total--;}
- return addLiked(groups.flat());
+ return groups.flat();
 }
 function refreshStart(){
- const ready=S.nickname.trim()&&S.gender&&S.role&&(S.uncertain||S.cats.length);
+ const ready=S.nickname.trim()&&S.gender&&S.role&&(S.uncertain||likedTags().length);
  const btn=$("startBtn");
  let n=null;
- if(S.role&&(S.uncertain||S.cats.length)){n=draw().length;btn.textContent=`开始测试（约 ${n} 题）`;}
+ if(S.role&&(S.uncertain||likedTags().length)){n=draw().length;btn.textContent=`开始测试（约 ${n} 题）`;}
  else btn.textContent="开始测试";
  btn.disabled=false;
 }
 function renderCats(){
- $("cats").innerHTML=CATS.map(([c])=>`<button type="button" class="opt ${S.cats.includes(c)?"sel":""}" data-cat="${c}">${catName(c)}</button>`).join("");
- $("heavyTags").innerHTML=HEAVY.map(([t,n])=>{const v=(S.heavy||{})[t]||"any";return `<div class="heavyrow"><span class="hn">${n}</span>${[["like","喜欢"],["any","无所谓"],["no","不要"]].map(([v2,n2])=>`<button type="button" class="chip ${v===v2?"sel":""}" data-heavy="${t}" data-hv="${v2}">${n2}</button>`).join("")}</div>`;}).join("");
- $("heavyTags").querySelectorAll("[data-heavy]").forEach(b=>b.onclick=()=>{S.heavy=S.heavy||{};S.heavy[b.dataset.heavy]=b.dataset.hv;renderCats();refreshStart();save();});
- $("cats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{const c=b.dataset.cat;S.uncertain=false;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];renderCats();refreshStart();save();});
+ $("cats").innerHTML=TAGS.map(([t])=>{const v=(S.pref||{})[t]||"";return `<div class="heavyrow"><span class="hn">${catName(t)}</span><button type="button" class="chip ${v==="like"?"sel":""}" data-tag="${t}" data-tv="like">喜欢</button><button type="button" class="chip dislike ${v==="dislike"?"sel":""}" data-tag="${t}" data-tv="dislike">不喜欢</button></div>`;}).join("");
+ $("cats").querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{S.pref=S.pref||{};const t=b.dataset.tag,v=b.dataset.tv;if(S.pref[t]===v)delete S.pref[t];else{S.pref[t]=v;if(v==="like")S.uncertain=false;}renderCats();refreshStart();save();});
  $("uncertainBtn").classList.toggle("sel",S.uncertain);
 }
 function syncPage1(){
@@ -324,13 +322,13 @@ $("nickname").oninput=e=>{S.nickname=e.target.value;refreshStart();save();};
 $("city").oninput=e=>{S.city=e.target.value;save();};
 document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{S.gender=b.dataset.gender;syncPage1();save();});
 document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;syncPage1();save();});
-$("uncertainBtn").onclick=()=>{S.uncertain=!S.uncertain;if(S.uncertain)S.cats=[];renderCats();refreshStart();save();};
+$("uncertainBtn").onclick=()=>{S.uncertain=!S.uncertain;if(S.uncertain){S.pref=S.pref||{};Object.keys(S.pref).forEach(t=>{if(S.pref[t]==="like")delete S.pref[t];});}renderCats();refreshStart();save();};
 $("startBtn").onclick=()=>{
  const miss=[];const targets=[];
  if(!S.nickname.trim()){miss.push("昵称");targets.push($("nickname"));}
  if(!S.gender){miss.push("性别");targets.push($("genderGrid"));}
  if(!S.role){miss.push("角色倾向");targets.push($("roleGrid"));}
- if(!S.uncertain&&!S.cats.length){miss.push("感兴趣的方向");targets.push($("cats"));}
+ if(!S.uncertain&&!likedTags().length){miss.push("偏好标签（至少喜欢一项或选不确定）");targets.push($("cats"));}
  document.querySelectorAll(".miss").forEach(e=>e.classList.remove("miss"));
  const tip=$("missingTip");
  if(miss.length){tip.textContent="还缺必填："+miss.join("、")+"，填完再开始";tip.style.display="block";targets.forEach(e=>e.classList.add("miss"));targets[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
@@ -358,7 +356,7 @@ function renderSupp(){
  $("partnerTags").innerHTML=opts.map(o=>`<button type="button" class="chip ${S.partner===o?"sel":""}" data-p="${o}">${o}</button>`).join("");
  $("partnerTags").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.partner=b.dataset.p;$("partnerManual").value="";renderSupp();save();});
  $("partnerManual").value=opts.includes(S.partner)?"":S.partner;
- const unselected=CATS.filter(([c])=>!S.cats.includes(c));
+ const unselected=CATS.filter(([c])=>!(S.pref||{})[c]);
  $("extraTags").innerHTML=unselected.map(([c])=>`<button type="button" class="chip ${(S.extraDone||[]).includes(c)?"sel":""}" data-xcat="${c}">${catName(c)}${(S.extraDone||[]).includes(c)?" ✓已答":" +6题"}</button>`).join("");
  $("extraTags").querySelectorAll("[data-xcat]").forEach(b=>b.onclick=()=>{
    const c=b.dataset.xcat;if((S.extraDone||[]).includes(c))return;
@@ -380,7 +378,9 @@ function analyze(){
  const byCat={};
  for(const id of S.questions){if(!(id in S.answers))continue;const q=BANK.find(x=>x.id===id);(byCat[q.category]=byCat[q.category]||[]).push(S.answers[id]);}
  const stats=Object.entries(byCat).map(([c,arr])=>({cat:c,name:catName(c),avg:arr.reduce((a,b)=>a+b,0)/arr.length,has3:arr.includes(3),total:arr.reduce((a,b)=>a+b,0),pct:Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100)})).sort((a,b)=>b.avg-a.avg||b.total-a.total);
- const pctAll=CATS.map(([c])=>{const st=stats.find(x=>x.cat===c);return{cat:c,name:catName(c),pct:st?st.pct:null};}).sort((a,b)=>(b.pct??-1)-(a.pct??-1));
+ const pctAll=TAGS.map(([c])=>{if(CATNAME[c]){const st=stats.find(x=>x.cat===c);return{cat:c,name:catName(c),pct:st?st.pct:null};}
+ const arr=S.questions.filter(id=>id in S.answers&&(BANK.find(x=>x.id===id)?.tags||[]).includes(c)).map(id=>S.answers[id]);
+ return{cat:c,name:catName(c),pct:arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100):null};}).sort((a,b)=>(b.pct??-1)-(a.pct??-1));
  const primary=stats.filter(s=>s.avg>=1.8&&s.has3).map(s=>s.name);
  const potential=stats.filter(s=>s.avg>=1.0&&s.avg<=1.7).map(s=>s.name);
  const conclusion=stats.every(s=>s.avg<1.0)?"偏常规 / 轻度探索":(primary.length?"明确偏向":"潜在可开发");
@@ -399,7 +399,7 @@ $("genBtn").onclick=()=>{
  const grouped={score_3:[],score_2:[],score_1:[],score_0:[]};const picks={};
  S.questions.forEach((id,i)=>{if(!(id in S.answers))return;const q=BANK.find(x=>x.id===id);const sc=S.answers[id];grouped["score_"+sc].push(q.text);picks[i]={3:"SSS",2:"S",1:"T",0:"N"}[sc];});
  const spec={timestamp:new Date().toISOString(),source_tag,
-  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:S.uncertain?"uncertain":"specific",selected_categories:S.cats,heavy_tags:S.heavy||{},taboos:Object.keys(S.heavy||{}).filter(t=>S.heavy[t]==="no")},
+  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:S.uncertain?"uncertain":"specific",selected_categories:likedTags(),disliked_categories:dislikedTags(),tag_preferences:S.pref||{}},
   summary:{title:attrTitle(a),pairing:pairing(a),percentages:Object.fromEntries(a.pctAll.map(x=>[x.cat,x.pct])),primary_tendencies:a.primary,potential_tendencies:a.potential,conclusion_label:a.conclusion},
   answers_grouped:grouped,fallback:{extra_tags:S.extraTags,most_wanted_try:S.mostWanted}};
  const payload={...spec,adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",picks,verdict:verdictSentence(a),
@@ -419,7 +419,7 @@ function attrTitle(a){
   humiliation:S.role==="dom"?"羞辱型":(S.role==="sub"?"被羞辱型":"调教型"),
   roleplay:"装扮型",toys:"道具型"}[top]||"探索型";
  const pre={dom:"主导型",sub:"服从型",switch:"双向型",uncertain:"探索型"}[S.role]||"";
- const bonus=HEAVY.filter(([t])=>(S.heavy||{})[t]==="like"&&S.questions.some(id=>(S.answers[id]||0)>=2&&(BANK.find(q=>q.id===id)?.tags||[]).includes(t))).map(([t,n])=>n+"型");
+ const bonus=HEAVY.filter(([t])=>(S.pref||{})[t]==="like"&&S.questions.some(id=>(S.answers[id]||0)>=2&&(BANK.find(q=>q.id===id)?.tags||[]).includes(t))).map(([t,n])=>n+"型");
  return (pre&&!base.startsWith(pre)?pre+base:base)+(bonus.length?" · "+bonus.join(" · "):"");
 }
 function pairing(a){
@@ -461,7 +461,7 @@ $("saveImg").onclick=async()=>{
 };
 $("retest").onclick=()=>{
  try{localStorage.removeItem(LS);}catch(e){}
- S={page:"page1",nickname:"",gender:"",city:"",role:"",cats:[],uncertain:false,heavy:{},questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+ S={page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
  submitted=false;$("genBtn").disabled=false;syncPage1();show("page1");
 };
 syncPage1();
