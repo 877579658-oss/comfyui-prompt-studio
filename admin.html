@@ -10,7 +10,7 @@ h1{margin:0;font-size:24px;letter-spacing:.04em}h1 .dot{color:var(--accent)}
 .sub{color:var(--sub);font-size:13px;margin:4px 0 0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .row{display:flex;gap:8px}
-input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:16px;outline:none}
+select,input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:16px;outline:none}
 input:focus{border-color:var(--accent)}
 button{padding:13px 20px;border-radius:12px;border:1px solid var(--accent);background:linear-gradient(135deg,var(--accent),#B93A52);color:#fff;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 button:active{opacity:.85}button:disabled{opacity:.5}
@@ -71,17 +71,28 @@ pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border
 <div class="stat"><b id="stShow">–</b><span>当前显示</span></div>
 </div>
 <div class="search"><input id="q" type="search" placeholder="搜索昵称 / 来源 / 城市 / 联系方式" autocomplete="off"></div>
+<div class="row" style="margin-top:10px;flex-wrap:wrap">
+<select id="fGender"><option value="">全部性别</option><option value="f">女</option><option value="m">男</option></select>
+<select id="fRole"><option value="">全部角色</option><option value="dom">主导</option><option value="sub">服从</option><option value="switch">Switch</option><option value="uncertain">不确定</option></select>
+<select id="fExposure"><option value="">全部曝光</option><option value="public">愿意公开</option><option value="anonymous">匿名</option><option value="private">仅自己看</option></select>
+<select id="fUnread"><option value="">全部</option><option value="unread">只看未读</option><option value="contacted">已联系</option></select>
+<button id="expCsv" type="button">导出CSV</button><button id="expJson" type="button">导出JSON</button>
+</div>
 </div>
 <div id="out"></div>
 </div>
 <script>
 const API="https://preference-submit.877579658.workers.dev";
-const CAT={exhibition:"露出",ntr1:"绿帽 / 淫妻",ntr2:"淫夫 / 女绿",group:"多人",pain:"痛感 / 惩罚",bondage:"束缚 / 控制",humiliation:"羞辱 / 调教",roleplay:"装扮 / 角色",toys:"道具 / 玩具",blood:"血腥",scat:"黄金",golden:"圣水",fluids:"体液"};
+const CAT={intimacy:"常规亲密",exhibition:"露出",ntr1:"绿帽 / 淫妻",ntr2:"淫夫 / 女绿",group:"多人",pain:"痛感 / 惩罚",bondage:"束缚 / 控制",humiliation:"羞辱 / 调教",roleplay:"装扮 / 角色",toys:"道具 / 玩具",blood:"血腥",scat:"黄金",golden:"圣水",fluids:"体液"};
 const ROLE={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
 const ROLE_SHORT={dom:"主导",sub:"服从",switch:"Switch",uncertain:"不确定"};
+const EXPOSURE={public:"愿意公开",anonymous:"匿名",private:"仅自己看"};
 const READ_KEY="pref-admin-read-ids";
 function readIds(){try{return new Set(JSON.parse(localStorage.getItem(READ_KEY)||"[]"));}catch(e){return new Set();}}
 function markRead(id){const r=readIds();r.add(id);try{localStorage.setItem(READ_KEY,JSON.stringify([...r]));}catch(e){}}
+const NOTE_KEY="pref-admin-notes";
+function notes(){try{return JSON.parse(localStorage.getItem(NOTE_KEY)||"{}");}catch(e){return {};}}
+function saveNote(id,v){const n=notes();n[id]=v;try{localStorage.setItem(NOTE_KEY,JSON.stringify(n));}catch(e){}}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const out=document.getElementById("out"),btn=document.getElementById("load"),tokEl=document.getElementById("tok"),qEl=document.getElementById("q");
 let ITEMS=[];
@@ -131,6 +142,7 @@ function cardHtml(it){
     ["性别",g==="f"?"女":g==="m"?"男":"未填"],
     ["城市",p.city||"未填"],
     ["联系方式",contact||"未填"],
+    ["曝光意愿",EXPOSURE[p.exposure]||"匿名（旧记录未填）"],
     ["角色",ROLE[p.role]||p.role||"未填"],
     ["来源",source||"无"],
     ["提交时间",fmtTime(time)||"未知"],
@@ -173,14 +185,21 @@ function cardHtml(it){
     '<div class="detail">'+body+
     '<div class="foot"><span class="sub">#'+it.id+" · "+esc(fmtTime(time))+'</span><span>'+
     (contact?'<button class="copybtn" data-copy="'+esc(contact)+'">复制联系方式</button> ':"")+
-    '<button class="del" data-del="'+it.id+'">删除这条</button></span></div></div></div>';
+    '<button class="del" data-del="'+it.id+'">删除这条</button></span></div>'+
+    '<div style="margin-top:12px"><label class="sub">备注（只存本机）</label><div class="row"><input data-note="'+it.id+'" value="'+esc((notes()[it.id]||{}).text||"")+'" placeholder="备注"><button data-contacted="'+it.id+'">'+((notes()[it.id]||{}).contacted?"已联系 ✓":"标记已联系")+'</button></div></div></div></div>';
 }
 function render(){
   const q=qEl.value.trim().toLowerCase();
+  const fg=document.getElementById("fGender").value,fr=document.getElementById("fRole").value,fu=document.getElementById("fUnread").value,fe=document.getElementById("fExposure").value;
   const list=ITEMS.filter(it=>{
+    const spec0=parseSpec(it);const p0=(spec0&&spec0.profile)||it.profile||{};
+    const g0=it.gender==="f"||p0.gender==="female"?"f":(it.gender==="m"||p0.gender==="male"?"m":"");
+    if(fg&&g0!==fg)return false; if(fr&&p0.role!==fr)return false; if(fe&&(p0.exposure||"anonymous")!==fe)return false;
+    if(fu==="unread"&&readIds().has(it.id))return false;
+    if(fu==="contacted"&&!(notes()[it.id]||{}).contacted)return false;
     if(!q)return true;
     const spec=parseSpec(it);const p=(spec&&spec.profile)||it.profile||{};
-    const hay=[p.nickname,it.nickname,(spec&&spec.source_tag)||it.source_tag,p.city,p.contact,it.contact].filter(Boolean).join(" ").toLowerCase();
+    const hay=[p.nickname,it.nickname,(spec&&spec.source_tag)||it.source_tag,p.city,p.contact,it.contact,EXPOSURE[p.exposure]].filter(Boolean).join(" ").toLowerCase();
     return hay.includes(q);
   });
   document.getElementById("stTotal").textContent=ITEMS.length;
@@ -203,14 +222,24 @@ function render(){
       load();
     }catch(e){alert("删除失败："+(e&&e.message?e.message:e));b.disabled=false;}
   });
+  out.querySelectorAll("[data-note]").forEach(inp=>inp.onchange=()=>{const id=inp.dataset.note;saveNote(id,{...(notes()[id]||{}),text:inp.value});});
+  out.querySelectorAll("[data-contacted]").forEach(b=>b.onclick=()=>{const id=b.dataset.contacted;saveNote(id,{...(notes()[id]||{}),contacted:!(notes()[id]||{}).contacted});render();});
 }
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+document.getElementById("expJson").onclick=()=>download("preference-submissions.json",JSON.stringify(ITEMS,null,2),"application/json");
+document.getElementById("expCsv").onclick=()=>{
+ const rows=[["id","time","nickname","gender","city","contact","exposure","role","note","contacted"]];
+ ITEMS.forEach(it=>{const spec=parseSpec(it);const p=(spec&&spec.profile)||it.profile||{};const n=notes()[it.id]||{};
+  rows.push([it.id,it.created_at||"",p.nickname||it.nickname||"",it.gender||p.gender||"",p.city||"",p.contact||it.contact||"",p.exposure||"anonymous",p.role||"",n.text||"",n.contacted?"1":""]);});
+ download("preference-submissions.csv","\ufeff"+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\n"),"text/csv");};
+["fGender","fRole","fUnread","fExposure"].forEach(id=>document.getElementById(id).onchange=()=>{if(ITEMS.length)render();});
 async function load(){
   const tok=tokEl.value.trim();
   if(!tok){out.innerHTML='<p class="err">先输入密钥</p>';tokEl.focus();return;}
   try{sessionStorage.setItem("tok",tok);}catch(e){}
   btn.disabled=true;out.innerHTML="<p>读取中…</p>";
   try{
-    const r=await fetch(API+"/api/list",{headers:{Authorization:"Bearer "+tok}});
+    const r=await fetch(API+"/api/list?limit=500",{headers:{Authorization:"Bearer "+tok}});
     const d=await r.json().catch(()=>({ok:false,error:"后台返回不是JSON，状态码 "+r.status}));
     if(!d.ok){out.innerHTML='<p class="err">'+esc(d.error||("读取失败，状态码 "+r.status))+"</p>";return;}
     ITEMS=d.items||[];

@@ -6,13 +6,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#121216;--card:#1C1C22;--accent:#D94E67;--text:#F5F5F7;--sub:#9A9AA6;--line:1px solid rgba(255,255,255,.08)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100dvh}
+:root{--bg:#16090d;--card:#241016;--accent:#b0304f;--gold:#c9a35c;--text:#f7ecec;--sub:#c4a3a8;--line:1px solid rgba(201,163,92,.28)}
+body{margin:0;background:radial-gradient(900px 520px at 50% -140px,rgba(176,48,79,.35),transparent 60%),linear-gradient(180deg,#1d0a10,var(--bg));color:var(--text);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100dvh}
 .wrap{max-width:480px;margin:0 auto;padding:22px 16px 40px;min-height:100dvh}
-h1{font-size:26px;letter-spacing:.12em;text-align:center;margin:10px 0 4px;font-weight:600}
+h1{font-family:"Songti SC","STSong",serif;color:#e8c98a;font-size:28px;letter-spacing:.12em;text-align:center;margin:10px 0 4px;font-weight:600}
 .tagline{text-align:center;color:var(--sub);font-size:13px;letter-spacing:.2em;margin-bottom:20px}
 .card{background:var(--card);border:var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.card h2{font-size:15px;letter-spacing:.15em;color:var(--sub);margin:0 0 14px;font-weight:500}
+.card h2{font-size:15px;letter-spacing:.15em;color:var(--gold);margin:0 0 14px;font-weight:500}
 label{display:block;font-size:14px;margin:14px 0 8px}
 label:first-of-type{margin-top:0}
 .req{color:var(--accent)}
@@ -28,7 +28,7 @@ button{font-family:inherit;cursor:pointer}
 .chip.sel{border-color:var(--accent);background:rgba(217,78,103,.18);color:#fff}
 .uncertain{width:100%;margin-top:12px;padding:15px;border-radius:14px;border:1px solid rgba(217,78,103,.55);background:rgba(217,78,103,.08);color:#F0A8B8;font-size:16px}
 .uncertain.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-.main{width:100%;padding:17px;border:none;border-radius:16px;background:linear-gradient(135deg,#D94E67,#B83A54);color:#fff;font-size:17px;letter-spacing:.06em;margin-top:6px;box-shadow:0 10px 26px rgba(217,78,103,.3)}
+.main{width:100%;padding:17px;border:none;border-radius:16px;background:linear-gradient(135deg,#8e243f,#b0304f 55%,#c9a35c);color:#fff;font-size:17px;letter-spacing:.06em;margin-top:6px;box-shadow:0 10px 26px rgba(217,78,103,.3)}
 .main:disabled{opacity:.35;box-shadow:none}
 .page{display:none}.page.on{display:block;animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -69,6 +69,7 @@ details summary::-webkit-details-marker{display:none}
 .qrbox p{color:var(--sub);font-size:13px;letter-spacing:.15em;margin:10px 0 0}
 .pctrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.pctrow .pn{width:86px;color:var(--text)}.pctbar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}.pctbar i{display:block;height:100%;background:linear-gradient(90deg,#D94E67,#F08CA0)}.pctrow .pv{width:44px;text-align:right;color:var(--sub)}
 .miss{outline:2px solid #D94E67!important;outline-offset:3px;border-radius:12px}.missing{display:none;color:#F08CA0;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.6}.heavyrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.heavyrow .hn{width:76px;font-size:15px}.heavyrow .chip{flex:1;padding:9px 4px}.heavyrow .hn{width:104px}.chip.dislike.sel{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff;text-decoration:line-through}.taghint{color:var(--sub);font-size:13px;margin:-2px 0 10px;line-height:1.6}.req{color:#F08CA0;font-size:13px;font-weight:400}
+.viewbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.viewbar button{flex:1;min-width:70px;padding:11px 6px;border-radius:999px;border:var(--line);background:#1d0d13;color:var(--text);font-size:14px}.viewbar button:disabled{opacity:.45}.viewbar button.sel{border-color:var(--gold);color:#e8c98a;background:rgba(201,163,92,.14)}
 .retest{display:block;text-align:center;color:var(--sub);margin-top:18px;font-size:15px;background:none;border:none;width:100%}
 </style></head><body>
 <div class="wrap">
@@ -81,6 +82,15 @@ details summary::-webkit-details-marker{display:none}
 <div class="grid2" id="genderGrid"><button type="button" class="opt" data-gender="male">男</button><button type="button" class="opt" data-gender="female">女</button></div>
 <label>所在城市</label>
 <input type="text" id="city" maxlength="40" placeholder="选填">
+<label>联系方式（选填）</label>
+<input type="text" id="contact" maxlength="80" placeholder="微信 / 其他联系方式，不填也可以">
+<label>是否想要曝光</label>
+<div class="taghint">愿意公开：分享版可带昵称和城市；匿名：分享版隐藏昵称、城市和联系方式；仅自己看：不生成分享版</div>
+<div class="grid2" id="exposureGrid">
+<button type="button" class="opt" data-exposure="public">愿意公开</button>
+<button type="button" class="opt" data-exposure="anonymous">匿名</button>
+<button type="button" class="opt" data-exposure="private">仅自己看</button>
+</div>
 </div>
 <div class="card"><h2>偏好路径</h2>
 <label>角色倾向 <span class="req">（必填）</span></label>
@@ -124,13 +134,11 @@ details summary::-webkit-details-marker{display:none}
 <label>还有其他想试的</label>
 <div class="tags" id="extraTags"></div>
 <textarea id="mostWanted" rows="2" maxlength="2000" placeholder="或者写下你最想尝试的玩法" style="margin-top:10px"></textarea>
-<label>联系方式</label>
-<input type="text" id="contact" maxlength="80" placeholder="微信 / 其他联系方式">
 </div>
 <button type="button" class="main" id="genBtn">生成我的专属结果</button>
 </section>
 <section class="page" id="page3">
-<div id="report"></div>
+<div class="viewbar" id="viewBar"></div><div id="report"></div>
 <button type="button" class="main" id="saveImg">保存结果长图</button>
 <button type="button" class="retest" id="retest">重新测试</button>
 </section>
@@ -147,12 +155,14 @@ const BANK=[
 {"id": "ex_4_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "sub", "intensity": 1, "is_rep": false, "text": "被命令不穿内裤出门，逼随时可能走光", "tags": ["public"]},
 {"id": "ex_5_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "dom", "intensity": 1, "is_rep": false, "text": "命令她不穿内裤出门，随时检查她的逼有没有露出来", "tags": ["public"]},
 {"id": "ex_5_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "dom", "intensity": 1, "is_rep": false, "text": "命令他不穿内裤出门，随时检查他的鸡巴有没有露出来", "tags": ["public"]},
-{"id": "ex_6", "category": "exhibition", "categoryName": "露出", "gender": "all", "role": "all", "intensity": 2, "is_rep": true, "text": "在车里或楼梯间脱裤子口交、操逼，随时可能被人撞见", "tags": ["public"]},
+{"id": "ex_6_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "all", "intensity": 2, "is_rep": true, "text": "在车里或楼梯间脱裤子让她口交，随时可能被人撞见", "tags": ["public"]},
+{"id": "ex_6_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "all", "intensity": 2, "is_rep": true, "text": "在车里或楼梯间脱裤子被他口交，随时可能被人撞见", "tags": ["public"]},
 {"id": "ex_7_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "all", "intensity": 2, "is_rep": true, "text": "把震动环套在鸡巴上，逛街吃饭时开着震", "tags": ["public"]},
 {"id": "ex_7_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "all", "intensity": 2, "is_rep": true, "text": "把远程跳蛋塞进逼里，逛街吃饭时开着震", "tags": ["public"]},
 {"id": "ex_8", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "text": "穿透视装或只贴乳贴出门，奶子和逼的轮廓全让人看见", "tags": ["public"]},
 {"id": "ex_9", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "text": "带她去酒店窗边不拉窗帘操逼，让对面楼的人看影子", "tags": ["public"]},
-{"id": "ex_10", "category": "exhibition", "categoryName": "露出", "gender": "all", "role": "all", "intensity": 3, "is_rep": false, "text": "在户外人少处脱光了操逼、口交，拍下来留着看", "tags": ["photo", "public"]},
+{"id": "ex_10_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "text": "在户外人少处脱光了操她，拍下来留着看", "tags": ["photo", "public"]},
+{"id": "ex_10_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "在户外人少处脱光了被操，拍下来留着看", "tags": ["photo", "public"]},
 {"id": "ex_11_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "text": "被脱光绑在窗边或阳台，鸡巴对着外面任人看", "tags": ["public"]},
 {"id": "ex_11_f", "category": "exhibition", "categoryName": "露出", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "text": "被脱光绑在窗边或阳台，逼对着外面任人看", "tags": ["public"]},
 {"id": "ex_12_m", "category": "exhibition", "categoryName": "露出", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "text": "当着陌生人的面操她，越有人看越兴奋", "tags": ["public"]},
@@ -169,17 +179,21 @@ const BANK=[
 {"id": "ntr_10", "category": "ntr1", "categoryName": "绿帽 / 淫妻", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "当着老公的面被两个男人前后夹操，逼和屁眼一起被插", "tags": []},
 {"id": "ntr_11", "category": "ntr1", "categoryName": "绿帽 / 淫妻", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "text": "她被别人内射回来，你舔干净她逼里的精液，再操她", "tags": ["fluids"]},
 {"id": "ntr_12", "category": "ntr1", "categoryName": "绿帽 / 淫妻", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "长期养一个固定炮友操你，老公只能看、只能舔你被操过的逼", "tags": []},
-{"id": "grp_1", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "和另一对同处一室，各操各的，互相看对方操逼", "tags": ["group"]},
+{"id": "grp_1_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 1, "is_rep": false, "text": "和另一对同处一室，各自亲热，互相看对方", "tags": ["group"]},
+{"id": "grp_1_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 1, "is_rep": false, "text": "和另一对同处一室，各自亲热，互相看对方", "tags": ["group"]},
 {"id": "grp_2", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "玩大尺度真心话大冒险，输了脱光摸鸡巴、摸逼", "tags": ["group"]},
-{"id": "grp_3", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 2, "is_rep": true, "text": "三个人一起操，口交和操逼同时进行，前后一起上", "tags": ["group"]},
-{"id": "grp_4", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 2, "is_rep": true, "text": "两对伴侣交换着操，看自己的伴侣被别人操逼", "tags": ["group"]},
+{"id": "grp_3_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 2, "is_rep": true, "text": "三个人一起，口交和插入同时进行，前后一起上", "tags": ["group"]},
+{"id": "grp_3_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 2, "is_rep": true, "text": "三个人一起，口交和被插入同时进行，前后一起上", "tags": ["group"]},
+{"id": "grp_4_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 2, "is_rep": true, "text": "两对伴侣交换，看自己的伴侣被别人操", "tags": ["group"]},
+{"id": "grp_4_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 2, "is_rep": true, "text": "两对伴侣交换，看自己的伴侣操别人", "tags": ["group"]},
 {"id": "grp_5", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "text": "两男一女，一个操你的逼，一个操你的屁眼或让你口交", "tags": ["group"]},
 {"id": "grp_6", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "text": "一男两女，轮流操两个逼，一个口交一个骑鸡巴", "tags": ["group"]},
 {"id": "grp_7", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "text": "伴侣在旁边看着你和别人操，看完再加入一起操", "tags": ["group"]},
 {"id": "grp_8", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "被三四个男人轮流操逼，最后一起颜射你一脸", "tags": ["group", "fluids"]},
 {"id": "grp_9", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "text": "和几个男人轮流操同一个女人，看她被操到腿软站不稳", "tags": ["group"]},
 {"id": "grp_10", "category": "group", "categoryName": "多人", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "text": "蒙着眼睛被多人摸、被操，不知道插进来的是谁的鸡巴", "tags": ["group"]},
-{"id": "grp_11", "category": "group", "categoryName": "多人", "gender": "all", "role": "all", "intensity": 3, "is_rep": false, "text": "参加四人以上的脱光聚会，看对眼就直接操逼、口交", "tags": ["group"]},
+{"id": "grp_11_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "text": "参加四人以上的脱光聚会，看对眼就直接上", "tags": ["group"]},
+{"id": "grp_11_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "参加四人以上的脱光聚会，看对眼就直接被上", "tags": ["group"]},
 {"id": "grp_12", "category": "group", "categoryName": "多人", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "text": "轮流给几个男人口交，精液一口接一口吞下去", "tags": ["group", "fluids"]},
 {"id": "pn_1_m", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "male", "role": "sub", "intensity": 1, "is_rep": false, "text": "被打屁股打到发红发烫，再被操屁眼", "tags": ["pain"]},
 {"id": "pn_1_f", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "female", "role": "sub", "intensity": 1, "is_rep": false, "text": "被打屁股打到发红发烫，再被操逼", "tags": ["pain"]},
@@ -224,8 +238,6 @@ const BANK=[
 {"id": "hm_4", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "text": "在身上写骚货、肉便器，拍下来发给对方看", "tags": ["photo"]},
 {"id": "hm_5", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "text": "戴项圈和尾巴肛塞在地上爬，学狗叫讨操", "tags": []},
 {"id": "hm_6", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "text": "让对方戴项圈爬过来舔鞋，屁股撅高挨操", "tags": []},
-{"id": "hm_7", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "text": "被吐口水在脸上和逼上，再被颜射，精液糊一脸", "tags": ["fluids"]},
-{"id": "hm_8", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "text": "吐口水在她脸上，颜射她一脸，命令她吞精", "tags": ["fluids"]},
 {"id": "hm_9_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "text": "对着镜子或镜头承认自己是贱狗，求被操烂", "tags": ["photo"]},
 {"id": "hm_9_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "text": "对着镜子或镜头承认自己是骚逼，求被操烂", "tags": ["photo"]},
 {"id": "hm_10_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "text": "把她当肉便器，想操就操，操完让她舔干净鸡巴", "tags": ["fluids"]},
@@ -280,39 +292,19 @@ const BANK=[
 {"id": "bd_x1_m", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "被绑死吊起来或固定一整晚，鸡巴露在外面随时被玩被操"},
 {"id": "bd_x1_f", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "被绑死吊起来或固定一整晚，逼露在外面随时被玩被操"},
 {"id": "bd_x2", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "戴着贞操锁和项圈长期被管着，射不射、能不能碰自己全听对方的"},
-{"id": "hm_x1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "被尿满全身、精液糊脸，跪着舔干净还要说谢谢主人"},
-{"id": "hm_x2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["photo"], "text": "身上写满骚货肉便器拍照发出去，让人看你被操的样子"},
 {"id": "rp_x1_m", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "全包乳胶只露鸡巴和嘴，被当成人形玩具整晚操"},
 {"id": "rp_x1_f", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "全包乳胶只露逼和嘴，被当成人形玩具整晚操"},
 {"id": "rp_x2", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["public"], "text": "穿情趣装扮去半公开场合，被陌生人围观着操"},
 {"id": "ty_x1", "category": "toys", "categoryName": "道具 / 玩具", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "炮机加跳蛋加肛塞同时上，操到喷水腿软站不起来"},
 {"id": "ty_x2_m", "category": "toys", "categoryName": "道具 / 玩具", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "大号假鸡巴塞满屁眼，电击贴片一起开，抖着高潮好几次"},
 {"id": "ty_x2_f", "category": "toys", "categoryName": "道具 / 玩具", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "大号假鸡巴塞满逼，电击贴片一起开，抖着高潮好几次"},
-{"id": "bl_1", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "被咬破皮见血，对方舔掉血再操你，越疼越兴奋"},
 {"id": "bl_2_m", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "咬她咬到见血，舔干净血迹，鸡巴顶着伤口继续操"},
 {"id": "bl_2_f", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "咬他咬到见血，舔干净血迹，戴假鸡巴顶着伤口继续操他"},
-{"id": "bl_3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "fluids"], "text": "来月经时也被操逼，鸡巴带血抽插，操完舔干净"},
-{"id": "bl_4", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "fluids"], "text": "她来月经照样操逼，鸡巴沾满血，抽出来让她舔干净"},
-{"id": "bl_5", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "针尖轻轻扎奶头和大腿内侧，冒血珠了还被操到高潮"},
-{"id": "gd_1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "张嘴接对方的尿，圣水一口口吞下去，再被操"},
 {"id": "gd_2_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "尿进她嘴里命令吞下去，尿完鸡巴直接操进逼里"},
 {"id": "gd_2_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "尿进他嘴里命令吞下去，尿完戴假鸡巴直接操他屁眼"},
-{"id": "gd_3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "被尿满脸和逼，尿顺着大腿流，还要撅着屁股挨操"},
-{"id": "gd_4", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "跪着被尿在鸡巴和脸上，舔干净再给对方口交"},
-{"id": "gd_5", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "tags": ["golden", "fluids"], "text": "在浴室互相尿在身上，尿完湿着身子操逼、口交"},
-{"id": "sc_1_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": true, "tags": ["scat"], "text": "在浴室当着她的面拉屎，拉完不擦就操她，越脏越兴奋"},
-{"id": "sc_1_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": true, "tags": ["scat"], "text": "在浴室当着他的面拉屎，拉完不擦就被操，越脏越兴奋"},
-{"id": "sc_2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 2, "is_rep": true, "tags": ["scat"], "text": "蹲在对方脸上方拉屎，屎落在脸上，拉完撅着屁股被操逼"},
-{"id": "sc_3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 2, "is_rep": true, "tags": ["scat"], "text": "让对方蹲在你脸上方拉屎，屎糊一脸，你还硬着鸡巴操她"},
 {"id": "sc_4", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "跪在地上张嘴接对方的屎，黄金一口口吃下去，吃完再被操"},
 {"id": "sc_5_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "拉屎在她嘴里命令吞下去，拉完鸡巴直接操进逼里，不许擦"},
 {"id": "sc_5_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "拉屎在他嘴里命令吞下去，拉完戴假鸡巴直接操他屁眼，不许擦"},
-{"id": "sc_6", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "被屎糊满脸和逼，屎顺着大腿流，还要撅着屁股挨操、喊谢谢主人"},
-{"id": "sc_7", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "跪着被屎糊在鸡巴和脸上，舔干净再给对方口交，越羞耻越硬"},
-{"id": "sc_8", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "互相在对方身上拉屎，屎抹满全身再操逼、肛交，脏到极点才高潮"},
-{"id": "fl_1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "tags": ["fluids"], "text": "被颜射满脸，精液糊住眼睛，舔进嘴里吞下去"},
-{"id": "fl_2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "tags": ["fluids"], "text": "颜射她一脸，命令她把精液抹匀再吞进嘴里"},
-{"id": "fl_3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["fluids"], "text": "内射完舔干净逼里的精液，再口交到射第二次吞精"},
 {"id": "fl_4", "category": "toys", "categoryName": "道具 / 玩具", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "tags": ["fluids"], "text": "操到喷水、射精喷一身，体液混在一起继续操不擦"},
 {"id": "fl_5_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "tags": ["fluids"], "text": "口水吐满她的逼当润滑，吐着口水操她，越脏越爽"},
 {"id": "fl_5_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "tags": ["fluids"], "text": "口水吐满他的鸡巴当润滑，吐着口水口交，越脏越爽"},
@@ -332,69 +324,85 @@ const BANK=[
 {"id": "ntr2_f7", "category": "ntr2", "categoryName": "淫夫 / 女绿", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["fluids"], "text": "老公内射别的女人回来，你舔干净他鸡巴，再让他操你"},
 {"id": "ntr2_m8", "category": "ntr2", "categoryName": "淫夫 / 女绿", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "长期养一个固定炮友当着老婆面操，老婆只配在旁边看和伺候"},
 {"id": "ntr2_f8", "category": "ntr2", "categoryName": "淫夫 / 女绿", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": [], "text": "长期给老公养一个固定炮友让他操，你只能看、只能舔他操过别人的鸡巴"},
-{"id": "bl_6", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "extreme": false, "tags": ["blood", "pain"], "text": "亲密时咬嘴唇咬到渗血，舔掉血珠继续亲、继续操"},
-{"id": "bl_7", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood", "pain"], "text": "抓背抓出道道血痕，血珠冒出来还抱紧对方操到射"},
-{"id": "bl_8_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood", "fluids"], "text": "把血抹在鸡巴上，血和体液混在一起抽插、口交"},
-{"id": "bl_8_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood", "fluids"], "text": "把血抹在逼上，血和体液混在一起抽插、口交"},
 {"id": "bl_9", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood", "pain"], "text": "皮带抽到屁股破皮见血，跪着认错完再被操"},
-{"id": "bl_10", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "fluids"], "text": "舔干净对方伤口的血，嘴里带着血味再去口交吞精"},
 {"id": "bl_11", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "针扎大腿和屁股扎出血珠，一边流血一边被操到高潮"},
 {"id": "bl_12_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood"], "text": "在身上划出浅浅血痕写字，血字没干就被操"},
 {"id": "bl_12_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["blood"], "text": "在身上划出浅浅血痕写字，血字没干就被操"},
 {"id": "bl_13_m", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "咬她奶头咬到出血，她疼得发抖还撅着逼求操"},
 {"id": "bl_13_f", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "pain"], "text": "咬他奶头咬到出血，他疼得发抖还挺着鸡巴求操"},
-{"id": "bl_14_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "fluids"], "text": "血流到床单上也不停，鸡巴沾满血操完再舔干净"},
-{"id": "bl_14_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["blood", "fluids"], "text": "血流到床单上也不停，逼沾满血操完再舔干净"},
-{"id": "sc_9_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 1, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "闻她拉屎的味道，越臭鸡巴越硬，闻完就操她"},
-{"id": "sc_9_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 1, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "闻他拉屎的味道，越臭逼越湿，闻完就被操"},
-{"id": "sc_10", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "把屎抹在屁股和大腿上，抹匀了再肛交、操逼"},
-{"id": "sc_11", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "蹲在对方嘴边拉屎，屎掉进嘴里看着对方吞下去"},
-{"id": "sc_12_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "拉完屎不擦，屁股上沾着屎就操她"},
-{"id": "sc_12_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "拉完屎不擦，屁股上沾着屎就被操"},
 {"id": "sc_13_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "吃完黄金再口交，嘴里屎味没散就把她的逼舔到喷水"},
 {"id": "sc_13_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "吃完黄金再口交，嘴里屎味没散就把他的鸡巴舔到射"},
 {"id": "sc_14_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "屎糊满鸡巴当润滑，带着屎抽插操到射"},
 {"id": "sc_14_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "屎糊满逼当润滑，带着屎抽插操到高潮"},
-{"id": "sc_15", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["scat"], "text": "跪着用脸接屎，屎糊满脸还要张嘴说谢谢、求操"},
-{"id": "sc_16", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["scat"], "text": "互相看着对方拉屎，拉完在厕所地上直接操起来"},
-{"id": "gd_6", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "extreme": false, "tags": ["golden", "fluids"], "text": "闻尿骚味就兴奋，闻着对方尿完直接操"},
 {"id": "gd_7_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden", "fluids"], "text": "尿在她逼上当润滑，尿着抽插操到射"},
 {"id": "gd_7_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden", "fluids"], "text": "尿在他鸡巴上当润滑，尿着抽插操到喷水"},
-{"id": "gd_8", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden", "fluids"], "text": "张嘴接尿漱口，圣水含在嘴里再去口交"},
 {"id": "gd_9_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden"], "text": "尿满一杯圣水，当着对方的面一口喝完再被操"},
 {"id": "gd_9_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden"], "text": "尿满一杯圣水，当着对方的面一口喝完再被操"},
 {"id": "gd_10_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "被尿满鸡巴，尿和精液混着流出来再舔干净"},
 {"id": "gd_10_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "被尿进逼里，尿和精液混着流出来再舔干净"},
-{"id": "gd_11", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "跪着喝圣水喝到打嗝，尿顺嘴角流还要求操"},
-{"id": "gd_12", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 3, "is_rep": false, "extreme": true, "tags": ["golden", "fluids"], "text": "互相尿在对方脸上身上，尿完不洗澡直接操到射"},
-{"id": "gd_13", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "extreme": false, "tags": ["golden"], "text": "憋尿憋到受不了被操，操到失禁尿一床也不停"},
 {"id": "bl_d1", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "tags": ["blood", "pain"], "text": "用针尖扎对方大腿内侧，冒血珠了还命令对方不许躲"},
 {"id": "bl_d2", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["blood", "pain"], "text": "把她抽到屁股破皮见血，命令她跪着认错再操她"},
 {"id": "bl_d3", "category": "pain", "categoryName": "痛感 / 惩罚", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["blood", "pain"], "text": "把他抽到屁股破皮见血，命令他跪着认错再操他屁眼"},
-{"id": "gd_d1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "tags": ["golden", "fluids"], "text": "尿在对方脸上，命令对方张嘴接住圣水吞下去"},
 {"id": "gd_d2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["golden", "fluids"], "text": "尿满她的逼，命令她夹紧不许流出来，再操进去"},
 {"id": "gd_d3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["golden", "fluids"], "text": "尿满他的鸡巴，命令他舔干净，再操他屁眼"},
-{"id": "sc_d1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "tags": ["scat"], "text": "蹲在对方脸上方拉屎，命令对方张嘴接住黄金"},
 {"id": "sc_d2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["scat"], "text": "屎糊满她的逼，命令她撅着屁股挨操，不许擦"},
 {"id": "sc_d3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "tags": ["scat"], "text": "屎糊满他的鸡巴，命令他跪着舔干净，再操他屁眼"},
 {"id": "rim_1_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 1, "is_rep": false, "text": "掰开她屁股舔她屁眼，舔得她扭腰求操", "tags": ["rimming"]},
 {"id": "rim_1_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 1, "is_rep": false, "text": "撅起屁股被舔屁眼，舔得逼直流水", "tags": ["rimming"]},
 {"id": "rim_2_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 1, "is_rep": false, "text": "撅起屁股被她舔屁眼，鸡巴硬得发疼", "tags": ["rimming"]},
 {"id": "rim_2_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 1, "is_rep": false, "text": "掰开他屁股舔他屁眼，看他鸡巴一点点硬起来", "tags": ["rimming"]},
-{"id": "rim_3_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "text": "命令她跪趴撅高屁股，舌头钻进屁眼里舔弄", "tags": ["rimming"]},
-{"id": "rim_3_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "text": "被命令跪趴撅高屁股，舌头钻进屁眼里舔弄", "tags": ["rimming"]},
-{"id": "rim_4_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 2, "is_rep": false, "text": "被命令跪趴撅高屁股，她舌头钻进屁眼里舔弄", "tags": ["rimming"]},
-{"id": "rim_4_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 2, "is_rep": false, "text": "命令他跪趴撅高屁股，舌头钻进他屁眼里舔弄", "tags": ["rimming"]},
 {"id": "rim_5_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "text": "口交前先舔屁眼，毒龙口交轮着来", "tags": ["rimming"]},
 {"id": "rim_5_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "text": "被舔完逼再舔屁眼，毒龙舔逼轮着来", "tags": ["rimming"]},
-{"id": "rim_6_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "dom", "intensity": 3, "is_rep": false, "text": "舔完她屁眼直接操进去，边操边拍她屁股", "tags": ["rimming"]},
-{"id": "rim_6_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "sub", "intensity": 3, "is_rep": false, "text": "被舔完屁眼直接操进去，操得腿软站不住", "tags": ["rimming"]},
 {"id": "rim_7_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "sub", "intensity": 3, "is_rep": false, "text": "被她舔完屁眼再骑脸，舌头逼和屁眼来回舔", "tags": ["rimming"]},
 {"id": "rim_7_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "dom", "intensity": 3, "is_rep": false, "text": "舔完他屁眼再坐他脸上，逼压着他嘴磨", "tags": ["rimming"]},
 {"id": "rim_8_m", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "male", "role": "all", "intensity": 3, "is_rep": false, "text": "69式互舔屁眼，边舔边撸鸡巴一起高潮", "tags": ["rimming"]},
 {"id": "rim_8_f", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "female", "role": "all", "intensity": 3, "is_rep": false, "text": "69式互舔屁眼，边舔边揉逼一起高潮", "tags": ["rimming"]},
+{"id": "in_1_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "all", "intensity": 1, "is_rep": true, "text": "长时间前戏，亲吻抚摸全身，慢慢把她弄湿再进入", "tags": []},
+{"id": "in_1_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "all", "intensity": 1, "is_rep": true, "text": "长时间前戏，亲吻抚摸全身，慢慢被弄湿再被进入", "tags": []},
+{"id": "in_2_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "dom", "intensity": 1, "is_rep": false, "text": "慢慢给她口交，看她反应调整节奏，舔到她高潮", "tags": []},
+{"id": "in_2_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "dom", "intensity": 1, "is_rep": false, "text": "慢慢给他口交，看他反应调整节奏，含到他受不了", "tags": []},
+{"id": "in_3_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "sub", "intensity": 1, "is_rep": false, "text": "躺着被她口交，节奏全由她掌控", "tags": []},
+{"id": "in_3_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "sub", "intensity": 1, "is_rep": false, "text": "躺着被他口交，节奏全由他掌控", "tags": []},
+{"id": "in_4_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "all", "intensity": 1, "is_rep": false, "text": "面对面抱紧慢慢操，边亲边看她表情", "tags": []},
+{"id": "in_4_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "all", "intensity": 1, "is_rep": false, "text": "面对面抱紧慢慢被操，边亲边看他表情", "tags": []},
+{"id": "in_5_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "all", "intensity": 2, "is_rep": true, "text": "换多个体位，站立、后入、骑乘轮着来", "tags": []},
+{"id": "in_5_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "all", "intensity": 2, "is_rep": true, "text": "换多个体位，站立、后入、骑乘轮着来", "tags": []},
+{"id": "in_6_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "text": "深喉口交，含到底停留几秒", "tags": []},
+{"id": "in_6_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "text": "被深喉，顶到喉咙停留几秒", "tags": []},
+{"id": "in_7_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "text": "手指加口舌一起，把她弄到潮吹喷水", "tags": ["fluids"]},
+{"id": "in_7_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "sub", "intensity": 2, "is_rep": false, "text": "被手指加口舌一起弄到潮吹喷水", "tags": ["fluids"]},
+{"id": "in_8", "category": "intimacy", "categoryName": "常规亲密", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "事后抱着安抚、聊天，温存很久再睡", "tags": []},
+{"id": "in_9_m", "category": "intimacy", "categoryName": "常规亲密", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "text": "刺激前列腺，按摩到射精", "tags": []},
+{"id": "in_9_f", "category": "intimacy", "categoryName": "常规亲密", "gender": "female", "role": "dom", "intensity": 2, "is_rep": false, "text": "帮他刺激前列腺，按摩到他射精", "tags": []},
+{"id": "in_10", "category": "intimacy", "categoryName": "常规亲密", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "足交、舔脚趾、脚踩全身慢慢挑逗", "tags": []},
+{"id": "grp_d1_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "dom", "intensity": 2, "is_rep": true, "text": "由你组织三人局，安排谁先谁后，全程你说了算", "tags": ["group"]},
+{"id": "grp_d1_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "dom", "intensity": 2, "is_rep": true, "text": "由你组织三人局，安排谁先谁后，全程你说了算", "tags": ["group"]},
+{"id": "grp_d2", "category": "group", "categoryName": "多人", "gender": "all", "role": "dom", "intensity": 3, "is_rep": false, "text": "指挥多人轮流伺候一个人，你在旁边下令观摩", "tags": ["group"]},
+{"id": "grp_d3_m", "category": "group", "categoryName": "多人", "gender": "male", "role": "all", "intensity": 2, "is_rep": false, "text": "双男一女，你和另一个男人配合前后夹操", "tags": ["group"]},
+{"id": "grp_d3_f", "category": "group", "categoryName": "多人", "gender": "female", "role": "all", "intensity": 2, "is_rep": false, "text": "双女一男，你和另一个女人配合轮流骑他", "tags": ["group"]},
+{"id": "rp_d1_f", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "female", "role": "dom", "intensity": 1, "is_rep": false, "text": "穿黑丝高跟主导全场，踩着他命令他伺候你", "tags": []},
+{"id": "rp_d2_f", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "female", "role": "dom", "intensity": 2, "is_rep": false, "text": "演女上司，命令男下属脱光跪下口交", "tags": []},
+{"id": "rp_d3_m", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "male", "role": "sub", "intensity": 2, "is_rep": false, "text": "演男仆伺候女主人，跪着听她差遣", "tags": []},
+{"id": "rp_d4", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "皮革、乳胶、COS装扮，穿上就进入角色", "tags": []},
+{"id": "rp_d5", "category": "roleplay", "categoryName": "装扮 / 角色", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "text": "师生、年龄差角色扮演，称呼全程入戏", "tags": []},
+{"id": "ty_d1_f", "category": "toys", "categoryName": "道具 / 玩具", "gender": "female", "role": "dom", "intensity": 2, "is_rep": false, "text": "你操控远程玩具震他，看他忍不住求你停", "tags": []},
+{"id": "ty_d2_m", "category": "toys", "categoryName": "道具 / 玩具", "gender": "male", "role": "dom", "intensity": 2, "is_rep": false, "text": "你操控远程玩具震她，看她忍不住求你停", "tags": ["public"]},
+{"id": "ty_d3", "category": "toys", "categoryName": "道具 / 玩具", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "text": "用震动棒、吸吮器把对方玩到高潮，自己不动手", "tags": []},
+{"id": "bd_d1", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "dom", "intensity": 2, "is_rep": true, "text": "寸止控制：快高潮就停，反复几次才准释放", "tags": []},
+{"id": "bd_d2", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "text": "被寸止控制：快高潮就被停，求了才准释放", "tags": []},
+{"id": "bd_d3", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "text": "定规则和奖励惩罚，听话有奖、违规受罚", "tags": []},
+{"id": "bd_d4", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "sub", "intensity": 1, "is_rep": false, "text": "蒙眼加耳机感官剥夺，只靠触碰猜下一步", "tags": []},
+{"id": "bd_d5", "category": "bondage", "categoryName": "束缚 / 控制", "gender": "all", "role": "dom", "intensity": 1, "is_rep": false, "text": "给对方蒙眼戴耳机，慢慢挑逗吊胃口", "tags": []},
+{"id": "hm_d1", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 1, "is_rep": true, "text": "全程用羞辱称呼和脏话命令对方", "tags": []},
+{"id": "hm_d2", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 1, "is_rep": false, "text": "被用羞辱称呼和脏话命令，越骂越兴奋", "tags": []},
+{"id": "hm_d3", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "text": "占有欲拉满：查岗、标记、宣示只属于彼此", "tags": []},
+{"id": "hm_d4", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "sub", "intensity": 2, "is_rep": false, "text": "当宠物被养：项圈、喂食、摸头奖励", "tags": []},
+{"id": "hm_d5", "category": "humiliation", "categoryName": "羞辱 / 调教", "gender": "all", "role": "dom", "intensity": 2, "is_rep": false, "text": "养宠物式调教：项圈、喂食、摸头奖励都由你给", "tags": []},
+{"id": "ex_d1", "category": "exhibition", "categoryName": "露出", "gender": "all", "role": "all", "intensity": 1, "is_rep": true, "text": "语音或文字骚聊，把对方撩到自慰给你听", "tags": []},
+{"id": "ex_d2", "category": "exhibition", "categoryName": "露出", "gender": "all", "role": "all", "intensity": 2, "is_rep": false, "text": "视频直播给对方看自慰，听他指挥节奏", "tags": ["photo"]},
+{"id": "ex_d3", "category": "exhibition", "categoryName": "露出", "gender": "all", "role": "all", "intensity": 1, "is_rep": false, "text": "对着镜子做，看着自己和对方的表情", "tags": []},
 ];
-const CATS=[["exhibition","露出"],["ntr1","绿帽 / 淫妻"],["ntr2","淫夫 / 女绿"],["group","多人"],["pain","痛感 / 惩罚"],["bondage","束缚 / 控制"],["humiliation","羞辱 / 调教"],["roleplay","装扮 / 角色"],["toys","道具 / 玩具"]];
+const CATS=[["intimacy","常规亲密"],["exhibition","露出"],["ntr1","绿帽 / 淫妻"],["ntr2","淫夫 / 女绿"],["group","多人"],["pain","痛感 / 惩罚"],["bondage","束缚 / 控制"],["humiliation","羞辱 / 调教"],["roleplay","装扮 / 角色"],["toys","道具 / 玩具"]];
 const CATNAME=Object.fromEntries(CATS);
 const HEAVY=[["blood","血腥"],["scat","黄金"],["golden","圣水"],["fluids","体液"]];
 const TAGS=[...CATS,...HEAVY];
@@ -403,11 +411,11 @@ function catName(c){if(c==="ntr1")return S.gender==="female"?"淫妻":(S.gender=
 function likedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="like");}
 function dislikedTags(){return TAGS.map(([t])=>t).filter(t=>(S.pref||{})[t]==="dislike");}
 const ROLENAME={dom:"偏主导 (Dom)",sub:"偏服从 (Sub)",switch:"双向都可以 (Switch)",uncertain:"还不确定"};
-const VERSION="v13-submit-retry";const LS="preference-final-"+VERSION;
+const VERSION="v14-coverage";const LS="preference-final-"+VERSION;
 const source_tag=new URLSearchParams(location.search).get("from")||"";
-let S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+let S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:"",exposure:"anonymous"};
 try{Object.keys(localStorage).filter(k=>k.startsWith("preference-final-")&&k!==LS).forEach(k=>localStorage.removeItem(k));const saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved&&saved.version===VERSION&&saved.page!=="page3")S=Object.assign(S,saved);else if(saved)localStorage.removeItem(LS);}catch(e){}
-let locked=false,submitted=false;
+let locked=false,submitted=false;let RESULT_VIEW={mode:"detail",tone:"soft",share:false};let LAST_RESULT=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
@@ -482,13 +490,16 @@ function renderCats(){
  $("uncertainBtn").classList.toggle("sel",S.uncertain);
 }
 function syncPage1(){
- $("nickname").value=S.nickname;$("city").value=S.city;
+ $("nickname").value=S.nickname;$("city").value=S.city;$("contact").value=S.contact||"";
+ if(!["public","anonymous","private"].includes(S.exposure))S.exposure="anonymous";
+ document.querySelectorAll("[data-exposure]").forEach(b=>b.classList.toggle("sel",b.dataset.exposure===S.exposure));
  document.querySelectorAll("[data-gender]").forEach(b=>b.classList.toggle("sel",b.dataset.gender===S.gender));
  document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("sel",b.dataset.role===S.role));
  renderCats();refreshStart();
 }
 $("nickname").oninput=e=>{S.nickname=e.target.value;refreshStart();save();};
 $("city").oninput=e=>{S.city=e.target.value;save();};
+document.querySelectorAll("[data-exposure]").forEach(b=>b.onclick=()=>{S.exposure=b.dataset.exposure;if(S.exposure==="private")RESULT_VIEW.share=false;syncPage1();save();});
 document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{S.gender=b.dataset.gender;syncPage1();save();});
 document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;syncPage1();save();});
 $("uncertainBtn").onclick=()=>{S.uncertain=!S.uncertain;if(S.uncertain){S.pref=S.pref||{};Object.keys(S.pref).forEach(t=>{if(S.pref[t]==="like")delete S.pref[t];});}renderCats();refreshStart();save();};
@@ -500,6 +511,7 @@ $("startBtn").onclick=()=>{
  document.querySelectorAll(".miss").forEach(e=>e.classList.remove("miss"));
  const tip=$("missingTip");
  if(miss.length){tip.textContent="还缺必填："+miss.join("、")+"，填完再开始";tip.style.display="block";targets.forEach(e=>e.classList.add("miss"));targets[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(!draw().questions.length){tip.textContent="全选禁忌就没题可测了，至少留一类不选禁忌再开始";tip.style.display="block";$("catsTaboo").scrollIntoView({behavior:"smooth",block:"center"});return;}
  tip.style.display="none";
  const sig=[VERSION,S.gender,S.role,S.uncertain?"u":"",...TAGS.map(([t])=>t+":"+((S.pref||{})[t]||""))].join("|");
  if(sig!==S.deckSig||!S.questions.length){ // 选择变了=新测试：清旧答案强制重抽，避免已答题被跳过、圣水题看不见
@@ -543,7 +555,7 @@ function renderSupp(){
    if(!S.extraTags.includes(catName(c)))S.extraTags=[...S.extraTags,catName(c)];
    S.idx=S.questions.length;S.questions=[...S.questions,...items.map(q=>q.id)];save();renderQ();show("page2");
  });
- $("mostExciting").value=S.mostExciting;$("mostWanted").value=S.mostWanted;$("contact").value=S.contact;
+ $("mostExciting").value=S.mostExciting;$("mostWanted").value=S.mostWanted;
 }
 $("partnerManual").oninput=e=>{S.partner=e.target.value;save();};
 $("mostExciting").oninput=e=>{S.mostExciting=e.target.value;save();};
@@ -552,10 +564,10 @@ $("contact").oninput=e=>{S.contact=e.target.value;save();};
 function analyze(){
  const byCat={};
  for(const id of S.questions){if(!(id in S.answers))continue;const q=BANK.find(x=>x.id===id);(byCat[q.category]=byCat[q.category]||[]).push(S.answers[id]);}
- const stats=Object.entries(byCat).map(([c,arr])=>({cat:c,name:catName(c),avg:arr.reduce((a,b)=>a+b,0)/arr.length,has3:arr.includes(3),total:arr.reduce((a,b)=>a+b,0),pct:Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100)})).sort((a,b)=>b.avg-a.avg||b.total-a.total);
- const pctAll=TAGS.map(([c])=>{if(CATNAME[c]){const st=stats.find(x=>x.cat===c);return{cat:c,name:catName(c),pct:st?st.pct:null};}
+ const stats=Object.entries(byCat).map(([c,arr])=>({cat:c,name:catName(c),avg:arr.reduce((a,b)=>a+b,0)/arr.length,has3:arr.includes(3),total:arr.reduce((a,b)=>a+b,0),pct:Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100),n:arr.length})).sort((a,b)=>b.avg-a.avg||b.total-a.total);
+ const pctAll=TAGS.map(([c])=>{if(CATNAME[c]){const st=stats.find(x=>x.cat===c);return{cat:c,name:catName(c),pct:st?st.pct:null,n:st?st.n:0};}
  const arr=S.questions.filter(id=>id in S.answers&&(BANK.find(x=>x.id===id)?.tags||[]).includes(c)).map(id=>S.answers[id]);
- return{cat:c,name:catName(c),pct:arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100):null};}).sort((a,b)=>(b.pct??-1)-(a.pct??-1));
+ return{cat:c,name:catName(c),pct:arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length/3*100):null,n:arr.length};}).sort((a,b)=>(b.pct??-1)-(a.pct??-1));
  const primary=stats.filter(s=>s.avg>=1.8&&s.has3).map(s=>s.name);
  const potential=stats.filter(s=>s.avg>=1.0&&s.avg<=1.7).map(s=>s.name);
  const conclusion=stats.every(s=>s.avg<1.0)?"偏常规 / 轻度探索":(primary.length?"明确偏向":"潜在可开发");
@@ -589,11 +601,11 @@ $("genBtn").onclick=()=>{
  S.questions.forEach((id,i)=>{if(!(id in S.answers)){picks[i]="W";return;}const q=BANK.find(x=>x.id===id);const sc=S.answers[id];grouped["score_"+sc].push(q.text);picks[i]={3:"SSS",2:"S",1:"T",0:"N"}[sc];});
  if(!Object.keys(picks).length)picks[0]="W";
  const spec={timestamp:new Date().toISOString(),source_tag,
-  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:(S.uncertain||!likedTags().length)?"uncertain":"specific",selected_categories:likedTags(),interested_categories:likedTags(),disliked_categories:dislikedTags(),taboo_categories:dislikedTags(),probe_appended:S.appended||[],tag_preferences:S.pref||{}},
+  profile:{nickname:S.nickname,gender:S.gender,city:S.city,contact:S.contact,exposure:S.exposure||"anonymous",partner_count:S.partner,most_exciting_exp:S.mostExciting,role:S.role,path_type:(S.uncertain||!likedTags().length)?"uncertain":"specific",selected_categories:likedTags(),interested_categories:likedTags(),disliked_categories:dislikedTags(),taboo_categories:dislikedTags(),probe_appended:S.appended||[],tag_preferences:S.pref||{}},
   summary:{title:attrTitle(a),pairing:pairing(a),percentages:Object.fromEntries(a.pctAll.map(x=>[x.cat,x.pct])),primary_tendencies:a.primary,potential_tendencies:a.potential,conclusion_label:a.conclusion},
   answers_grouped:grouped,fallback:{extra_tags:S.extraTags,most_wanted_try:S.mostWanted}};
- const payload={adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",picks,verdict:verdictSentence(a),
-  profile:{nickname:S.nickname,contact:S.contact,city:S.city,partnerCount:S.partner,mostExciting:S.mostExciting,biggestFantasy:S.mostWanted},
+ const payload={submission_id:(S.submissionId||(S.submissionId=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)))),adultConfirmed:true,consent:true,gender:S.gender==="female"?"f":"m",picks,verdict:verdictSentence(a),
+  profile:{nickname:S.nickname,contact:S.contact,exposure:S.exposure||"anonymous",city:S.city,partnerCount:S.partner,mostExciting:S.mostExciting,biggestFantasy:S.mostWanted},
   resultText:`来源 source_tag: ${source_tag||"(无)"}\n`+JSON.stringify(spec)};
  $("overlay").classList.add("on");
  submitPayload(payload);
@@ -607,7 +619,7 @@ function attrTitle(a){
   pain:S.role==="dom"?"施虐型":(S.role==="sub"?"受虐型":"痛感型"),
   bondage:S.role==="dom"?"捆绑型":(S.role==="sub"?"被绑型":"束缚型"),
   humiliation:S.role==="dom"?"羞辱型":(S.role==="sub"?"被羞辱型":"调教型"),
-  roleplay:"装扮型",toys:"道具型"}[top]||"探索型";
+  roleplay:"装扮型",toys:"道具型",intimacy:"亲密型"}[top]||"探索型";
  const pre={dom:"主导型",sub:"服从型",switch:"双向型",uncertain:"探索型"}[S.role]||"";
  const bonus=HEAVY.filter(([t])=>(S.pref||{})[t]==="like"&&S.questions.some(id=>(S.answers[id]||0)>=2&&(BANK.find(q=>q.id===id)?.tags||[]).includes(t))).map(([t,n])=>n+"型");
  return (pre&&!base.startsWith(pre)?pre+base:base)+(bonus.length?" · "+bonus.join(" · "):"");
@@ -618,29 +630,49 @@ function pairing(a){
  const top=a.stats.length?a.stats[0].cat:null;
  const m={exhibition:"偷窥型伴侣",ntr1:S.gender==="female"?"绿帽型伴侣":"淫妻型伴侣",ntr2:S.gender==="female"?"淫夫型伴侣":"女绿型伴侣",group:"多人玩家",
   pain:S.role==="dom"?"受虐型伴侣":"施虐型伴侣",bondage:S.role==="dom"?"被绑型伴侣":"绑人型伴侣",
-  humiliation:S.role==="dom"?"被羞辱型伴侣":"羞辱型伴侣",roleplay:"制服控",toys:"玩具控"};
+  humiliation:S.role==="dom"?"被羞辱型伴侣":"羞辱型伴侣",roleplay:"制服控",toys:"玩具控",intimacy:"温柔型伴侣"};
  if(top&&m[top])parts.push(m[top]);
  return parts.join(" · ");
 }
+function softText(t){if(RESULT_VIEW.tone!=="soft")return t;return String(t).replaceAll("鸡巴","下身").replaceAll("逼","下身").replaceAll("操","亲热").replaceAll("射精","释放").replaceAll("精液","体液");}
 function renderResult(a,grouped){
+ LAST_RESULT={a,grouped};
+ const exposure=["public","anonymous","private"].includes(S.exposure)?S.exposure:"anonymous";
+ if(exposure==="private")RESULT_VIEW.share=false;
+ const vb=$("viewBar");
+ vb.innerHTML=[["detail","详细"],["simple","简洁"],["soft","克制"],["explicit","露骨"],["share",exposure==="private"?"分享版（仅自己看）":"分享版"]].map(([k,label])=>{
+  const sel=(k==="detail"||k==="simple")?RESULT_VIEW.mode===k:(k==="share"?RESULT_VIEW.share:RESULT_VIEW.tone===k);
+  const dis=k==="share"&&exposure==="private"?" disabled":"";
+  return `<button type="button" data-view="${k}" class="${sel?"sel":""}"${dis}>${label}</button>`;}).join("");
+ vb.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{const k=b.dataset.view;
+  if(k==="share"&&exposure==="private")return;
+  if(k==="detail"||k==="simple")RESULT_VIEW.mode=k;else if(k==="share")RESULT_VIEW.share=!RESULT_VIEW.share;else RESULT_VIEW.tone=k;
+  renderResult(LAST_RESULT.a,LAST_RESULT.grouped);});
  const pageUrl=location.origin+location.pathname;
  const qr="https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=0&data="+encodeURIComponent(pageUrl);
  const extra=[...S.extraTags,S.mostWanted].filter(Boolean);
+ const share=RESULT_VIEW.share&&exposure!=="private";
+ const anonShare=share&&exposure==="anonymous";
+ const simple=RESULT_VIEW.mode==="simple"||anonShare;
+ const displayName=anonShare?"匿名":S.nickname;
+ const displayVerdict=anonShare?verdictSentence(a).replace(S.nickname,"你"):verdictSentence(a);
+ const L=items=>listHtml(items.map(softText));
  $("report").innerHTML=`
- <div class="card profile"><div class="pname">${esc(S.nickname)}</div>
- <div class="pmeta">${esc([S.city,ROLENAME[S.role]].filter(Boolean).join(" · "))}</div>
+ <div class="card profile"><div class="pname">${esc(displayName)}</div>
+ <div class="pmeta">${esc([((share&&exposure!=="public")?"":S.city),ROLENAME[S.role]].filter(Boolean).join(" · "))}</div>
  <div class="keywords"><span class="kw">${esc(attrTitle(a))}</span>${(a.keywords.length?a.keywords:["轻度探索"]).map(k=>`<span class="kw">${esc(k)}</span>`).join("")}</div>
  <div class="tendency">适合配对：<b>${esc(pairing(a))}</b></div>
- <div class="verdict">${esc(verdictSentence(a))}</div>
- ${S.uncertain?`<div class="tendency">主偏向：<b>${esc(a.primary.join("、")||a.conclusion)}</b>${a.potential.length?`<br>潜在可开发：<b>${esc(a.potential.join("、"))}</b>`:""}</div>`:""}
+ <div class="verdict">${esc(softText(displayVerdict))}</div>
+ ${!simple?`<div class="tendency">主偏向：<b>${esc(a.primary.join("、")||a.conclusion)}</b>${a.potential.length?`<br>潜在可开发：<b>${esc(a.potential.join("、"))}</b>`:""}</div>`:""}
  </div>
- <div class="card group"><h3>属性百分比</h3>${a.pctAll.map(x=>`<div class="pctrow"><span class="pn">${esc(x.name)}</span><span class="pctbar"><i style="width:${x.pct??0}%"></i></span><span class="pv">${x.pct===null?"未测":x.pct+"%"}</span></div>`).join("")}</div>
- <div class="card group"><h3>🔥 核心偏好</h3>${listHtml(grouped.score_3)}</div>
- <div class="card group"><h3>✨ 明确喜欢</h3>${listHtml(grouped.score_2)}</div>
- <div class="card group"><h3>🌱 可开发 / 看氛围</h3>${listHtml(grouped.score_1)}</div>
- <div class="card group"><details><summary>🚫 绝对雷区（${grouped.score_0.length}）</summary><div style="margin-top:12px">${listHtml(grouped.score_0)}</div></details></div>
- ${extra.length?`<div class="card group"><h3>💡 额外想试的</h3>${listHtml(extra)}</div>`:""}
- <div class="card qrbox"><img crossorigin="anonymous" src="${qr}" alt="" onerror="this.parentElement.style.display='none'"><p>扫码测测你的偏好</p></div>`;
+ <div class="card group"><h3>属性百分比</h3>${a.pctAll.map(x=>`<div class="pctrow"><span class="pn">${esc(x.name)}</span><span class="pctbar"><i style="width:${x.pct??0}%"></i></span><span class="pv">${x.pct===null?"未测":x.pct+"%"}</span></div>${x.pct===null?'<div class="empty">未测：这项没出题或跳过了，不代表不喜欢</div>':`<div class="empty">答了 ${x.n||0} 题</div>`}`).join("")}</div>
+ ${simple?"":`<div class="card group"><h3>核心偏好</h3>${L(grouped.score_3)}</div>
+ <div class="card group"><h3>明确喜欢</h3>${L(grouped.score_2)}</div>
+ <div class="card group"><h3>可开发 / 看氛围</h3>${L(grouped.score_1)}</div>`}
+ ${share?`<div class="card group"><h3>雷区</h3><div class="empty">共 ${grouped.score_0.length} 项，分享版不展开</div></div>`:
+ `<div class="card group"><details><summary>绝对雷区（${grouped.score_0.length}）</summary><div style="margin-top:12px">${L(grouped.score_0)}</div></details></div>`}
+ ${!simple&&!share&&extra.length?`<div class="card group"><h3>额外想试的</h3>${L(extra)}</div>`:""}
+ ${exposure==="private"?"":`<div class="card qrbox"><img crossorigin="anonymous" src="${qr}" alt="" onerror="this.parentElement.style.display='none'"><p>扫码测测你的偏好</p></div>`}`;
 }
 $("saveImg").onclick=async()=>{
  const btn=$("saveImg");btn.disabled=true;btn.textContent="生成中…";
@@ -651,7 +683,7 @@ $("saveImg").onclick=async()=>{
 };
 $("retest").onclick=()=>{
  try{localStorage.removeItem(LS);}catch(e){}
- S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:""};
+ S={version:VERSION,deckSig:"",page:"page1",nickname:"",gender:"",city:"",role:"",pref:{},uncertain:false,questions:[],idx:0,answers:{},skipped:[],extraDone:[],probeMap:{},probeDone:[],appended:[],partner:"",mostExciting:"",extraTags:[],mostWanted:"",contact:"",exposure:"anonymous"};
  submitted=false;$("genBtn").disabled=false;syncPage1();show("page1");
 };
 syncPage1();
